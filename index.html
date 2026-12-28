@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>팔아남 — 중고거래 실마진 계산기 · 멀티 검색</title>
+  <meta name="description" content="중고거래 수수료·택배비·포장비까지 반영한 실제 마진 계산기. 당근마켓·번개장터·중고나라 검색 링크를 한 번에 만들고 시세를 메모하세요. 무료, 가입 없음.">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:title" content="팔아남 — 중고거래 실마진 계산기">
+  <meta property="og:description" content="수수료·택배비·포장비까지 넣은 진짜 마진 계산과 중고 3사 멀티 검색.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#calc">계산기로 건너뛰기</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="팔아남 홈">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <rect x="2" y="2" width="28" height="28" rx="9" fill="currentColor"/>
+          <path d="M9 21.5l5-5.2 3.4 3.1L24 12" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="24" cy="12" r="2.2" fill="#fff"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">팔아남</span>
+          <span class="brand-sub">중고 실마진 계산기</span>
+        </span>
+      </a>
+      <nav class="nav" aria-label="바로가기">
+        <a href="#calc">계산기</a>
+        <a href="#search">멀티 검색</a>
+        <a href="#memo">시세 메모</a>
+        <a href="#guide">안내</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="hero-kicker">중고거래 · 수수료 · 배송비</p>
+      <h1 id="hero-title">팔아도 남는지, 3초 만에.</h1>
+      <p class="hero-desc">수수료·택배비·포장비까지 넣은 <strong>진짜 마진</strong>을 계산하고, 당근마켓·번개장터·중고나라 검색을 한 번에 엽니다.</p>
+      <ul class="hero-badges" aria-label="특징">
+        <li>무료</li>
+        <li>가입 없음</li>
+        <li>기기에만 저장</li>
+      </ul>
+    </section>
+
+    <!-- 광고 자리: 애드센스 승인 후 이 영역에 광고 코드를 넣습니다. -->
+    <aside class="ad-slot ad-top" aria-label="광고 영역">
+      <span class="ad-label">광고 영역</span>
+      <span class="ad-note">애드센스 승인 후 배너가 표시됩니다</span>
+    </aside>
+
+    <section id="calc" class="card calc-card" aria-labelledby="calc-title">
+      <div class="section-head">
+        <h2 id="calc-title">실마진 계산기</h2>
+        <p>판매가와 매입가만 넣으면 순이익·마진율·손익분기 판매가를 바로 알려드려요.</p>
+      </div>
+
+      <div class="calc-grid">
+        <form id="calcForm" class="calc-form" novalidate>
+          <fieldset class="field-group">
+            <legend>판매 플랫폼</legend>
+            <div class="chips">
+              <label class="chip">
+                <input type="radio" name="platform" id="pf-daangn" value="daangn" checked>
+                <span>당근마켓</span>
+              </label>
+              <label class="chip">
+                <input type="radio" name="platform" id="pf-bunjang" value="bunjang">
+                <span>번개장터</span>
+              </label>
+              <label class="chip">
+                <input type="radio" name="platform" id="pf-joongna" value="joongna">
+                <span>중고나라</span>
+              </label>
+              <label class="chip">
+                <input type="radio" name="platform" id="pf-custom" value="custom">
+                <span>직접 입력</span>
+              </label>
+            </div>
+            <p class="hint" id="platformNote">개인 간 거래 기본 수수료 0%. (2026-12 기준)</p>
+          </fieldset>
+
+          <div class="field-grid cols-2">
+            <div class="field">
+              <label for="salePrice">판매가 <span class="unit">원</span></label>
+              <input id="salePrice" name="salePrice" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 300000" aria-describedby="salePriceErr">
+              <p class="field-error" id="salePriceErr" hidden></p>
+            </div>
+            <div class="field">
+              <label for="purchaseCost">매입가 <span class="unit">원</span></label>
+              <input id="purchaseCost" name="purchaseCost" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 200000" aria-describedby="purchaseCostErr">
+              <p class="field-error" id="purchaseCostErr" hidden></p>
+            </div>
+          </div>
+
+          <h3 class="sub-title">수수료</h3>
+          <div class="field-grid cols-2">
+            <div class="field">
+              <label for="feeRate">수수료율 <span class="unit">%</span></label>
+              <input id="feeRate" name="feeRate" type="text" inputmode="decimal" autocomplete="off" placeholder="예: 6" aria-describedby="feeRateErr">
+              <p class="field-error" id="feeRateErr" hidden></p>
+            </div>
+            <div class="field">
+              <label for="flatFee">정액 수수료 <span class="unit">원</span></label>
+              <input id="flatFee" name="flatFee" type="text" inputmode="numeric" autocomplete="off" placeholder="0" aria-describedby="flatFeeErr">
+              <p class="field-error" id="flatFeeErr" hidden></p>
+            </div>
+          </div>
+          <label class="check" for="feeOnShipping">
+            <input type="checkbox" id="feeOnShipping" name="feeOnShipping">
+            <span>수수료를 ‘판매가 + 받는 배송비’에 부과</span>
+          </label>
+
+          <h3 class="sub-title">배송·부대비용</h3>
+          <div class="field-grid cols-2">
+            <div class="field">
+              <label for="buyerShipping">받는 배송비 <span class="unit">원</span></label>
+              <input id="buyerShipping" name="buyerShipping" type="text" inputmode="numeric" autocomplete="off" placeholder="0" aria-describedby="buyerShippingErr">
+              <p class="field-error" id="buyerShippingErr" hidden></p>
+            </div>
+            <div class="field">
+              <label for="sellerShipping">내가 내는 택배비 <span class="unit">원</span></label>
+              <input id="sellerShipping" name="sellerShipping" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 3000" aria-describedby="sellerShippingErr">
+              <p class="field-error" id="sellerShippingErr" hidden></p>
+            </div>
+            <div class="field">
+              <label for="packagingCost">포장비 <span class="unit">원</span></label>
+              <input id="packagingCost" name="packagingCost" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 1000" aria-describedby="packagingCostErr">
+              <p class="field-error" id="packagingCostErr" hidden></p>
+            </div>
+            <div class="field">
+              <label for="otherCost">기타 비용 <span class="unit">원</span></label>
+              <input id="otherCost" name="otherCost" type="text" inputmode="numeric" autocomplete="off" placeholder="0" aria-describedby="otherCostErr">
+              <p class="field-error" id="otherCostErr" hidden></p>
+              <p class="hint-inline">광고·교통비 등</p>
+            </div>
+          </div>
+
+          <div class="form-foot">
+            <button type="button" id="resetCalc" class="btn btn-ghost">입력 초기화</button>
+          </div>
+        </form>
+
+        <div class="result" id="resultPanel" aria-live="polite">
+          <p class="result-empty" id="resultEmpty">판매가와 매입가를 입력하면<br>실마진이 바로 계산됩니다.</p>
+
+          <div id="resultBody" hidden>
+            <div class="net-box" id="netBox">
+              <span class="net-label">예상 순이익</span>
+              <strong class="net-value" id="netProfit">—</strong>
+              <div class="net-meta">
+                <span>마진율 <b id="marginRate">—</b></span>
+                <span>투자수익률 <b id="roi">—</b></span>
+              </div>
+            </div>
+
+            <dl class="breakdown">
+              <div><dt>총수입 <small>판매가 + 받는 배송비</small></dt><dd id="bdRevenue">—</dd></div>
+              <div><dt>수수료 <small id="feeDetail">—</small></dt><dd id="bdFee">—</dd></div>
+              <div><dt>매입가</dt><dd id="bdPurchase">—</dd></div>
+              <div><dt>택배비</dt><dd id="bdShipping">—</dd></div>
+              <div><dt>포장비</dt><dd id="bdPackaging">—</dd></div>
+              <div><dt>기타 비용</dt><dd id="bdOther">—</dd></div>
+              <div class="total"><dt>총비용</dt><dd id="bdCost">—</dd></div>
+            </dl>
+
+            <div class="targets">
+              <div class="target">
+                <span class="target-label">손익분기 판매가</span>
+                <strong id="breakEven">—</strong>
+                <small>이 가격 이상이면 본전</small>
+              </div>
+              <div class="target">
+                <label class="target-label" for="targetProfit">목표 이익 <span class="unit">원</span></label>
+                <input id="targetProfit" name="targetProfit" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 30000" aria-describedby="targetProfitErr">
+                <p class="field-error" id="targetProfitErr" hidden></p>
+                <strong id="targetPrice">—</strong>
+                <small>목표 이익이 남는 최소 판매가</small>
+              </div>
+            </div>
+
+            <div class="result-actions">
+              <button type="button" id="copyResult" class="btn btn-primary">결과 복사</button>
+              <button type="button" id="saveHistory" class="btn">이 계산 저장</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="disclaimer">수수료율은 2026-12 기준 공개 안내를 바탕으로 한 기본값이며 실제 정산과 다를 수 있어요. 정확한 금액은 각 플랫폼 판매 화면에서 확인하세요.</p>
+    </section>
+
+    <div class="promo-row">
+      <section class="card pro-card" aria-labelledby="pro-title">
+        <span class="badge">Pro 예정</span>
+        <h2 id="pro-title">더 편한 기능은 준비 중</h2>
+        <ul class="pro-list">
+          <li>관심 키워드 <b>가격 알림</b></li>
+          <li>여러 기기 간 <b>계산·메모 동기화</b></li>
+          <li>시세 메모 <b>CSV 내보내기</b></li>
+        </ul>
+        <p class="hint">지금은 모든 계산·검색 기능을 무료로 쓸 수 있어요. 유료 결제는 아직 없습니다.</p>
+      </section>
+
+      <!-- 제휴 자리: 쿠팡파트너스 승인 후 포장·배송 용품 링크를 넣습니다. -->
+      <aside class="ad-slot affiliate-slot" aria-label="제휴 영역">
+        <span class="ad-label">제휴 영역</span>
+        <span class="ad-note">포장용품·택배용품 추천 자리 (쿠팡파트너스 승인 후 링크 삽입)</span>
+      </aside>
+    </div>
+
+    <section id="search" class="card" aria-labelledby="search-title">
+      <div class="section-head">
+        <h2 id="search-title">중고 3사 멀티 검색</h2>
+        <p>키워드 하나로 당근마켓·번개장터·중고나라 검색을 각각 열어 시세를 비교하세요.</p>
+      </div>
+      <form id="searchForm" class="search-form" role="search">
+        <label class="sr-only" for="keyword">검색 키워드</label>
+        <input id="keyword" type="search" placeholder="예: RTX 3060 12GB, 아이패드 미니 6" autocomplete="off" enterkeyhint="search">
+        <button type="submit" id="makeLinks" class="btn btn-primary">링크 만들기</button>
+      </form>
+      <p id="linkEmpty" class="hint">키워드를 입력하면 3개 사이트 링크가 여기에 만들어집니다.</p>
+      <div id="linkResults" class="link-results" hidden>
+        <ul id="linkList" class="link-list"></ul>
+        <button type="button" id="copyAllLinks" class="btn btn-ghost btn-sm">링크 전체 복사</button>
+      </div>
+    </section>
+
+    <!-- 본문 중간 광고 자리 -->
+    <aside class="ad-slot ad-mid" aria-label="광고 영역">
+      <span class="ad-label">광고 영역</span>
+      <span class="ad-note">본문 중간 광고 자리 (애드센스 승인 후 삽입)</span>
+    </aside>
+
+    <div id="memo" class="two-col">
+      <section class="card" aria-labelledby="memo-title">
+        <div class="section-head">
+          <h2 id="memo-title">시세 메모</h2>
+          <p>검색으로 본 가격을 적어 두면 최저·중간값·평균을 계산해 줍니다.</p>
+        </div>
+        <form id="memoForm" class="memo-form" novalidate>
+          <div class="field">
+            <label for="memoKeyword">품목·키워드</label>
+            <input id="memoKeyword" type="text" autocomplete="off" placeholder="예: RTX 3060 12GB">
+          </div>
+          <div class="field">
+            <label for="memoPrice">본 가격 <span class="unit">원</span></label>
+            <input id="memoPrice" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 270000">
+          </div>
+          <div class="field memo-note-field">
+            <label for="memoNote">메모 (선택)</label>
+            <input id="memoNote" type="text" autocomplete="off" placeholder="예: 상태 좋음, 택배비 별도">
+          </div>
+          <button type="submit" id="addMemo" class="btn btn-primary">메모 추가</button>
+        </form>
+        <p class="field-error" id="memoError" hidden></p>
+
+        <div id="memoStats" class="stats" hidden>
+          <div><span>최저</span><strong id="statMin">—</strong></div>
+          <div><span>중간값</span><strong id="statMedian">—</strong></div>
+          <div><span>평균</span><strong id="statAvg">—</strong></div>
+          <div><span>최고</span><strong id="statMax">—</strong></div>
+        </div>
+
+        <ul id="memoList" class="memo-list"></ul>
+        <p id="memoEmpty" class="hint">아직 메모가 없어요. 첫 시세를 기록해 보세요.</p>
+        <button type="button" id="clearMemos" class="btn btn-ghost btn-sm" hidden>메모 모두 지우기</button>
+      </section>
+
+      <section class="card" aria-labelledby="history-title">
+        <div class="section-head">
+          <h2 id="history-title">최근 계산</h2>
+          <p>이 기기에만 최대 20개까지 저장됩니다.</p>
+        </div>
+        <ul id="historyList" class="history-list"></ul>
+        <p id="historyEmpty" class="hint">저장한 계산이 없어요. 계산 결과에서 ‘이 계산 저장’을 눌러 보세요.</p>
+        <button type="button" id="clearHistory" class="btn btn-ghost btn-sm" hidden>계산 기록 모두 지우기</button>
+      </section>
+    </div>
+
+    <section id="guide" class="card" aria-labelledby="guide-title">
+      <h2 id="guide-title">알아두면 좋은 기준</h2>
+      <div class="guide-grid">
+        <div>
+          <h3>수수료 기본값 (2026-12)</h3>
+          <ul>
+            <li><b>당근마켓</b> — 개인 거래 무료(0%)</li>
+            <li><b>번개장터</b> — 일반상점 6%, 번개머니 입금 시 2.5% 추가 지급(실효 3.5%)</li>
+            <li><b>중고나라</b> — 개인 판매자 2.5%, 2만 원 이하 거래는 무료</li>
+          </ul>
+        </div>
+        <div>
+          <h3>실마진 계산 공식</h3>
+          <ul>
+            <li>총수입 = 판매가 + 받는 배송비</li>
+            <li>총비용 = 매입가 + 수수료 + 택배비 + 포장비 + 기타</li>
+            <li>순이익 = 총수입 − 총비용</li>
+          </ul>
+        </div>
+        <div>
+          <h3>이용 안내</h3>
+          <ul>
+            <li>입력값은 서버로 전송되지 않고 이 브라우저에만 저장됩니다.</li>
+            <li>수수료 정책은 바뀔 수 있으니 실제 판매 화면의 정산 금액을 꼭 확인하세요.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>© 2026 팔아남 · 중고 실마진 계산기</p>
+      <p><a href="privacy.html">개인정보처리방침</a> · <a href="#top">맨 위로</a></p>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "name": "팔아남 — 중고 실마진 계산기",
+  "short_name": "팔아남",
+  "description": "중고거래 수수료·택배비·포장비까지 넣은 실마진 계산기와 중고 3사 멀티 검색",
+  "lang": "ko",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f3f5f9",
+  "theme_color": "#2563eb",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
