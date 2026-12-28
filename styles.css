@@ -300,6 +300,21 @@ legend { font-size: 0.82rem; color: var(--muted); font-weight: 700; margin-botto
 .guide-grid li::before { content: "· "; color: var(--primary); font-weight: 800; }
 .guide-grid b { color: var(--text); }
 
+/* ───── FAQ ───── */
+.faq-list { display: grid; gap: 8px; margin-top: 8px; }
+.faq-list details {
+  border: 1px solid var(--border); background: var(--surface-2);
+  border-radius: var(--radius-sm); padding: 12px 14px;
+}
+.faq-list summary {
+  font-size: 0.92rem; font-weight: 700; cursor: pointer; list-style: none;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+}
+.faq-list summary::-webkit-details-marker { display: none; }
+.faq-list summary::after { content: "+"; color: var(--primary); font-weight: 800; flex: none; }
+.faq-list details[open] summary::after { content: "−"; }
+.faq-list details p { margin-top: 10px; font-size: 0.86rem; color: var(--muted); line-height: 1.6; }
+
 /* ───── 푸터 · 토스트 ───── */
 .site-footer { border-top: 1px solid var(--border); margin-top: 10px; padding: 22px 0 34px; color: var(--muted); font-size: 0.82rem; }
 .footer-inner { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
