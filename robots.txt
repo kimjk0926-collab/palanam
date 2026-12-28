@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kimjk0926-collab.github.io/palanam/sitemap.xml
