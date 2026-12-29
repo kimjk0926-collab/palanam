@@ -4,6 +4,8 @@
 .nav a.is-active { background: var(--primary-soft); color: var(--primary); }
 
 /* ───── 결과 요약 ───── */
+.calc-form .field-group + .field-group { margin-top: 14px; }
+.calc-form .field-grid { margin-top: 14px; }
 .net-box.is-none { background: linear-gradient(145deg, #64748b 0%, #334155 100%); }
 .unit-chips { margin-top: 2px; }
 .unit-chips .chip span { padding: 5px 11px; font-size: 0.82rem; }
