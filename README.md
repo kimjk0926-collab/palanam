@@ -3,6 +3,7 @@
 중고거래 판매자가 **실제로 남는 돈(실마진)**을 바로 계산하고, 중고 3사 검색을 한 번에 여는 무료 정적 웹앱입니다.
 
 **라이브 주소:** https://kimjk0926-collab.github.io/palanam/
+**택배비 최저가 비교 계산기:** https://kimjk0926-collab.github.io/palanam/shipping/
 
 ## 기능
 
@@ -13,6 +14,7 @@
 | 중고 3사 멀티 검색 | 키워드 하나로 당근마켓·번개장터·중고나라 검색 링크 3개 생성, 개별/일괄 복사, 새 창 열기 |
 | 시세 메모 | 본 가격을 기록하면 최저·중간값·평균·최고 자동 계산, 한 번에 판매가로 넣기 |
 | 최근 계산 | 최대 20건 저장(localStorage), 불러오기·삭제 |
+| 택배비 최저가 비교 | GS25 반값택배·CU 알뜰택배·GS25/CU 편의점 일반택배·우체국택배·CJ대한통운 방문택배 요금 비교, 최저가·추천 배지 |
 | 저장 | 서버 없음. 입력값·메모·기록 전부 브라우저 localStorage에만 저장 |
 | 포장용품 추천 | 택배 포장에 자주 쓰는 3종(뽁뽁이·소형박스·테이프) 쿠팡파트너스 제휴 링크 |
 | 디자인 | 모바일 우선 반응형, 다크 모드, 외부 폰트/CDN 없음 |
@@ -26,6 +28,7 @@ index.html          # 계산기·검색·시세 메모·안내 (단일 페이지
 styles.css          # 반응형 + 다크 모드
 core.js             # 순수 계산/링크/포맷 로직 (DOM 의존 없음, UMD)
 app.js              # DOM 연결 (계산 로직은 core.js에 위임)
+shipping/           # 택배비 최저가 비교 계산기 (index.html, core.js, app.js, shipping.css)
 privacy.html        # 개인정보처리방침 (localStorage만 사용 고지)
 favicon.svg
 site.webmanifest    # PWA 매니페스트

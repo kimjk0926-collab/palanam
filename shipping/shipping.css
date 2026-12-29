@@ -1,0 +1,60 @@
+/* 팔아남 — 택배비 최저가 비교 계산기 전용 스타일
+   기본 토큰·레이아웃은 ../styles.css 를 그대로 상속합니다. */
+
+.nav a.is-active { background: var(--primary-soft); color: var(--primary); }
+
+/* ───── 결과 요약 ───── */
+.net-box.is-none { background: linear-gradient(145deg, #64748b 0%, #334155 100%); }
+.unit-chips { margin-top: 2px; }
+.unit-chips .chip span { padding: 5px 11px; font-size: 0.82rem; }
+
+/* ───── 비교 표 ───── */
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--border); border-radius: var(--radius-sm); }
+.ship-table { width: 100%; border-collapse: collapse; min-width: 720px; font-size: 0.88rem; }
+.ship-table caption { text-align: left; color: var(--muted); font-size: 0.82rem; padding: 10px 12px 0; }
+.ship-table th, .ship-table td { padding: 12px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+.ship-table thead th {
+  position: sticky; top: 0; background: var(--surface-2); color: var(--muted);
+  font-size: 0.78rem; font-weight: 800; letter-spacing: 0.02em; white-space: nowrap;
+}
+.ship-table tbody tr:last-child td { border-bottom: 0; }
+.ship-row.is-lowest { background: var(--good-soft); }
+.ship-row.is-unavailable { opacity: 0.62; }
+.ship-row.is-outside td:first-child { box-shadow: inset 3px 0 0 var(--border-strong); }
+
+.ship-service strong { display: block; font-size: 0.96rem; letter-spacing: -0.01em; }
+.ship-kind { display: block; color: var(--muted); font-size: 0.76rem; margin-top: 2px; }
+.ship-badges { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+.ship-badges .badge { margin-bottom: 0; }
+.badge-lowest { color: var(--good); background: var(--good-soft); }
+.badge-rec { color: #fff; background: var(--primary); }
+
+.ship-fee strong { display: block; font-size: 1.02rem; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.ship-fee .ship-no { color: var(--bad); font-size: 0.92rem; }
+.ship-detail { display: block; color: var(--muted); font-size: 0.76rem; margin-top: 2px; }
+.ship-limit { color: var(--text); font-size: 0.82rem; }
+.ship-note { color: var(--muted); font-size: 0.78rem; line-height: 1.5; }
+
+/* ───── 포장용품 추천 ───── */
+.affiliate-link.is-recommended { border-color: var(--primary); background: var(--primary-soft); }
+.affiliate-tag {
+  display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px;
+  background: var(--primary); color: #fff; font-size: 0.68rem; font-weight: 800; vertical-align: middle;
+}
+.packing-plan { margin: 4px 0 14px; padding: 12px 14px; border-radius: var(--radius-sm); background: var(--surface-2); border: 1px dashed var(--border-strong); }
+.packing-plan strong { display: block; font-size: 0.95rem; margin-bottom: 3px; }
+.packing-plan span { display: block; color: var(--muted); font-size: 0.8rem; line-height: 1.5; }
+
+/* ───── 기준 안내 표 ───── */
+.rate-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; margin-top: 8px; }
+.rate-table th, .rate-table td { border: 1px solid var(--border); padding: 7px 9px; text-align: center; font-variant-numeric: tabular-nums; }
+.rate-table th { background: var(--surface-2); color: var(--muted); font-weight: 700; font-size: 0.78rem; }
+.rate-table td:first-child, .rate-table th:first-child { text-align: left; }
+.rate-block { margin-bottom: 18px; }
+.rate-block h3 { font-size: 0.98rem; margin-bottom: 4px; }
+.rate-block p { color: var(--muted); font-size: 0.8rem; }
+
+@media (max-width: 560px) {
+  .ship-table { min-width: 640px; }
+  .ship-table th, .ship-table td { padding: 10px 9px; }
+}

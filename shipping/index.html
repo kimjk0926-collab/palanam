@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>택배비 최저가 비교 계산기 — GS25 반값·CU 알뜰·우체국·CJ | 팔아남</title>
+  <meta name="description" content="무게와 박스 크기(가로+세로+높이 합), 지역만 입력하면 GS25 반값택배·CU 알뜰택배·GS25/CU 편의점 일반택배·우체국택배·CJ대한통운 방문택배 요금을 한눈에 비교합니다. 무료, 가입 없음.">
+  <meta name="theme-color" content="#2563eb">
+  <link rel="canonical" href="https://kimjk0926-collab.github.io/palanam/shipping/">
+  <meta property="og:title" content="택배비 최저가 비교 계산기 — 팔아남">
+  <meta property="og:description" content="무게·박스 크기·지역만 넣으면 반값택배·알뜰택배·편의점 일반택배·우체국·CJ 방문택배 최저가를 비교. 무료, 가입 없음.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kimjk0926-collab.github.io/palanam/shipping/">
+  <meta property="og:site_name" content="팔아남">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="택배비 최저가 비교 계산기 — 팔아남">
+  <meta name="twitter:description" content="무게·박스 크기·지역만 넣으면 반값택배·알뜰택배·편의점 일반택배·우체국·CJ 방문택배 최저가를 비교.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "택배비 최저가 비교 계산기 — 팔아남",
+    "alternateName": "팔아남 택배비 비교",
+    "url": "https://kimjk0926-collab.github.io/palanam/shipping/",
+    "description": "무게와 박스 크기(가로+세로+높이 합), 지역만 입력하면 GS25 반값택배·CU 알뜰택배·GS25/CU 편의점 일반택배·우체국택배·CJ대한통운 방문택배 요금을 한눈에 비교합니다. 무료, 가입 없음.",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript",
+    "inLanguage": "ko",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "KRW"
+    },
+    "featureList": [
+      "GS25 반값택배·CU 알뜰택배 요금 비교",
+      "GS25·CU 편의점 일반택배·우체국택배·CJ대한통운 방문택배 비교",
+      "무게·세 변 합·지역별 최저가와 추천 표시",
+      "포장용품 추천과 최저가 정렬"
+    ],
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "팔아남",
+      "url": "https://kimjk0926-collab.github.io/palanam/"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "GS25 반값택배와 CU 알뜰택배 요금은 어떻게 다른가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "2026년 12월 기준 내륙↔내륙·제주↔제주 운임은 GS25 반값택배가 500g 이하 1,900원, 1kg 이하 2,300원, 5kg 이하 2,700원이고, CU 알뜰택배는 500g 이하 1,800원, 1kg 이하 2,100원, 5kg 이하 2,700원입니다. 제주·도서 방향은 GS25가 3,600원·4,000원·4,400원, CU가 3,500원·3,800원·4,400원입니다. 크기 제한은 GS25가 세 변 합 80cm 이하, CU가 100cm 이하로 다릅니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "택배 무게와 크기(세 변의 합)는 어떻게 계산하나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "무게는 박스·에어캡·테이프까지 포장을 마친 상태로 재고, 크기는 가로+세로+높이를 더한 세 변의 합(cm)으로 봅니다. 예를 들어 40×30×20cm 박스는 90cm입니다. 택배사는 무게 구간과 크기 구간 중 더 높은 쪽 요금을 적용하며, 반값·알뜰택배는 무게 5kg 이하에 GS25 80cm·CU 100cm 이하만 접수됩니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "우체국택배 창구 요금은 얼마인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "2025년 6월 1일 적용 창구접수 등기소포(익일배달) 기준으로 80cm 이하 3kg 이하 4,000원, 100cm 이하 5kg 이하 4,500원, 120cm 이하 7kg 이하 5,000원·10kg 이하 6,000원·15kg 이하 7,000원·20kg 이하 8,000원, 160cm 이하 25kg 이하 11,000원·30kg 이하 13,000원입니다. 동일권·타권 구분 없이 같은 요금이고, 제주⇄육지 D+2일 배달도 같은 운임입니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "CJ대한통운 방문택배 표준운임은 얼마인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "2026년 12월 기준 개인 방문접수 표준운임은 극소형(2kg·80cm 이하) 5,000원, 소형(5kg·100cm 이하) 6,000원, 중형(10kg·120cm 이하) 7,000원, 대형(15kg·140cm 이하) 8,000원, 특대형(20kg·160cm 이하) 9,000원입니다. 제주 운임은 8,000원부터 12,000원까지이며 도서산간 도선료는 별도입니다. 실제 운임은 CJ대한통운 배송운임검색 결과가 기준입니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "요금은 언제 기준이고, 입력한 값은 서버에 저장되나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "요금표는 2026년 12월 29일에 공개된 GS Postbox·CUpost·우정사업본부·CJ대한통운 안내를 기준으로 정리했으며, 점포·예약 조건, 할인·쿠폰, 도선료에 따라 실제 결제 금액은 달라질 수 있습니다. 입력한 무게·크기·지역·발송 유형은 서버로 전송되지 않고 이용자의 브라우저 localStorage에만 저장되며, 화면의 ‘입력 초기화’나 브라우저 사이트 데이터 삭제로 언제든 지울 수 있습니다."
+        }
+      }
+    ]
+  }
+  </script>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="../site.webmanifest">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="shipping.css">
+</head>
+<body>
+  <a class="skip-link" href="#calc">계산기로 건너뛰기</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html" aria-label="팔아남 홈">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <rect x="2" y="2" width="28" height="28" rx="9" fill="currentColor"/>
+          <path d="M9 21.5l5-5.2 3.4 3.1L24 12" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="24" cy="12" r="2.2" fill="#fff"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">팔아남</span>
+          <span class="brand-sub">택배비 최저가 비교</span>
+        </span>
+      </a>
+      <nav class="nav" aria-label="바로가기">
+        <a href="../index.html">실마진 계산기</a>
+        <a href="#calc" class="is-active">택배비 비교</a>
+        <a href="#guide">기준 안내</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="hero-kicker">택배비 · 반값택배 · 편의점 · 우체국 · CJ</p>
+      <h1 id="hero-title">택배비, 보내기 전에 최저가부터.</h1>
+      <p class="hero-desc">무게와 박스 크기(<strong>가로+세로+높이 합</strong>), 지역만 넣으면 <strong>GS25 반값택배·CU 알뜰택배·편의점 일반택배·우체국·CJ 방문택배</strong> 요금을 한눈에 비교합니다.</p>
+      <ul class="hero-badges" aria-label="특징">
+        <li>무료</li>
+        <li>가입 없음</li>
+        <li>기기에만 저장</li>
+      </ul>
+    </section>
+
+    <!-- 광고 자리: 애드센스 승인 후 이 영역에 광고 코드를 넣습니다. -->
+    <aside class="ad-slot ad-top" aria-label="광고 영역">
+      <span class="ad-label">광고 영역</span>
+      <span class="ad-note">애드센스 승인 후 배너가 표시됩니다</span>
+    </aside>
+
+    <section id="calc" class="card calc-card" aria-labelledby="calc-title">
+      <div class="section-head">
+        <h2 id="calc-title">택배비 최저가 비교</h2>
+        <p>포장을 마친 무게와 세 변의 합, 받는 지역을 입력하면 이용 가능한 요금을 낮은 순으로 정렬합니다.</p>
+      </div>
+
+      <div class="calc-grid">
+        <form id="shipForm" class="calc-form" novalidate>
+          <fieldset class="field-group">
+            <legend>발송 유형</legend>
+            <div class="chips">
+              <label class="chip">
+                <input type="radio" name="shipType" id="st-general" value="general" checked>
+                <span>일반택배</span>
+              </label>
+              <label class="chip">
+                <input type="radio" name="shipType" id="st-half" value="half">
+                <span>반값·알뜰택배</span>
+              </label>
+            </div>
+            <p class="hint">‘일반택배’는 집 앞 배송, ‘반값·알뜰택배’는 편의점 점포 간 수령이에요. 선택한 유형 안에서 추천을 뽑아요.</p>
+          </fieldset>
+
+          <fieldset class="field-group">
+            <legend>받는 지역</legend>
+            <div class="chips">
+              <label class="chip">
+                <input type="radio" name="region" id="rg-same" value="same">
+                <span>동일권</span>
+              </label>
+              <label class="chip">
+                <input type="radio" name="region" id="rg-other" value="other" checked>
+                <span>타권</span>
+              </label>
+              <label class="chip">
+                <input type="radio" name="region" id="rg-jeju" value="jeju">
+                <span>제주·도서산간</span>
+              </label>
+            </div>
+            <p class="hint">권역: 수도권 / 강원 / 충남·대전 / 충북 / 전남·광주 / 전북 / 경북·대구 / 경남·부산·울산 / 제주</p>
+          </fieldset>
+
+          <div class="field-grid cols-2">
+            <div class="field">
+              <label for="weight">무게 (포장 후) <span class="unit" id="weightUnitLabel">kg</span></label>
+              <input id="weight" name="weight" type="text" inputmode="decimal" autocomplete="off" placeholder="예: 1.2" aria-describedby="weightErr weightHint">
+              <div class="chips unit-chips" role="group" aria-label="무게 단위">
+                <label class="chip">
+                  <input type="radio" name="weightUnit" id="wu-kg" value="kg" checked>
+                  <span>kg</span>
+                </label>
+                <label class="chip">
+                  <input type="radio" name="weightUnit" id="wu-g" value="g">
+                  <span>g</span>
+                </label>
+              </div>
+              <p class="hint-inline" id="weightHint">박스·뽁뽁이·테이프 무게 포함</p>
+              <p class="field-error" id="weightErr" hidden></p>
+            </div>
+            <div class="field">
+              <label for="dimSum">가로+세로+높이 합 <span class="unit">cm</span></label>
+              <input id="dimSum" name="dimSum" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 90" aria-describedby="dimSumErr dimSumHint">
+              <p class="hint-inline" id="dimSumHint">예: 40×30×20cm → 90cm</p>
+              <p class="field-error" id="dimSumErr" hidden></p>
+            </div>
+          </div>
+
+          <div class="form-foot">
+            <button type="button" id="resetShip" class="btn btn-ghost">입력 초기화</button>
+          </div>
+        </form>
+
+        <div class="result" id="resultPanel" aria-live="polite">
+          <p class="result-empty" id="resultEmpty">무게와 박스 크기를 입력하면
+최저가 택배가 바로 계산됩니다.</p>
+
+          <div id="resultBody" hidden>
+            <div class="net-box" id="lowestBox">
+              <span class="net-label" id="lowestLabel">최저가</span>
+              <strong class="net-value" id="lowestName">—</strong>
+              <div class="net-meta">
+                <span>요금 <b id="lowestFee">—</b></span>
+                <span>CJ 방문 대비 <b id="savingVsCj">—</b></span>
+              </div>
+            </div>
+
+            <dl class="breakdown">
+              <div><dt>입력 <small>포장 후 무게 · 세 변 합</small></dt><dd id="bdInput">—</dd></div>
+              <div><dt>받는 지역</dt><dd id="bdRegion">—</dd></div>
+              <div><dt>발송 유형</dt><dd id="bdType">—</dd></div>
+              <div class="total"><dt>발송 유형 추천</dt><dd id="bdRecommended">—</dd></div>
+            </dl>
+
+            <p class="hint">※ 포장 후(박스·완충재 포함) 무게와 세 변 합 기준이며, 점포·예약 조건에 따라 달라질 수 있어요.</p>
+
+            <div class="result-actions">
+              <button type="button" id="copyResult" class="btn btn-primary">결과 복사</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="disclaimer">요금 기준일 2026-12-29 · GS Postbox·CUpost·우정사업본부·CJ대한통운 공개 안내 기준이며, 점포/예약 조건·할인·도선료에 따라 실제 결제 금액은 달라질 수 있습니다.</p>
+    </section>
+
+    <section id="compare" class="card" aria-labelledby="compare-title">
+      <div class="section-head">
+        <h2 id="compare-title">택배사별 요금 비교</h2>
+        <p>이용 가능한 서비스는 요금이 낮은 순, 이용 불가는 아래에 표시합니다. <b>최저가</b>는 전체 최저, <b>추천</b>은 선택한 발송 유형 안의 최저입니다.</p>
+      </div>
+      <div class="table-scroll">
+        <table class="ship-table" id="shipTable">
+          <caption class="sr-only">택배사별 예상 요금과 무게·크기 제한 비교표</caption>
+          <thead>
+            <tr>
+              <th scope="col">서비스</th>
+              <th scope="col">예상 요금</th>
+              <th scope="col">무게·크기 제한</th>
+              <th scope="col">이용 조건</th>
+            </tr>
+          </thead>
+          <tbody id="shipRows"></tbody>
+        </table>
+      </div>
+      <p class="hint">반값·알뜰택배는 받는 분이 지정한 편의점 점포에서 찾는 방식이고, 일반택배는 주소지로 배송됩니다.</p>
+    </section>
+
+    <!-- 제휴 추천: 쿠팡파트너스 링크 3종 (AF1566073) -->
+    <aside class="card affiliate-card" id="packing" aria-labelledby="affiliate-title">
+      <span class="badge">포장용품 추천</span>
+      <h2 id="affiliate-title">택배 보낼 때 많이 쓰는 포장용품</h2>
+      <p class="affiliate-sub">무게·박스 크기에 맞춰 필요한 포장용품을 골라 보세요.</p>
+      <div class="packing-plan" id="packingPlan">
+        <strong id="packingPlanTitle">—</strong>
+        <span id="packingPlanTip">—</span>
+      </div>
+      <ul class="affiliate-list">
+        <li>
+          <a class="affiliate-link" id="pack-bubble" href="https://link.coupang.com/a/jQ4DikKAW4" target="_blank" rel="sponsored noopener noreferrer">
+            <span class="affiliate-name">택배 에어캡 뽁뽁이 롤<span class="affiliate-tag" id="packTag-bubble" hidden>추천</span></span>
+            <span class="affiliate-cta">쿠팡에서 보기 →</span>
+          </a>
+        </li>
+        <li>
+          <a class="affiliate-link" id="pack-box" href="https://link.coupang.com/a/jQ4DVSXfEq" target="_blank" rel="sponsored noopener noreferrer">
+            <span class="affiliate-name">소형 택배 포장박스<span class="affiliate-tag" id="packTag-box" hidden>추천</span></span>
+            <span class="affiliate-cta">쿠팡에서 보기 →</span>
+          </a>
+        </li>
+        <li>
+          <a class="affiliate-link" id="pack-tape" href="https://link.coupang.com/a/jQ4EzSNA8O" target="_blank" rel="sponsored noopener noreferrer">
+            <span class="affiliate-name">투명 박스테이프·커터기<span class="affiliate-tag" id="packTag-tape" hidden>추천</span></span>
+            <span class="affiliate-cta">쿠팡에서 보기 →</span>
+          </a>
+        </li>
+      </ul>
+      <p class="affiliate-disclosure">이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    </aside>
+
+    <section id="guide" class="card" aria-labelledby="guide-title">
+      <div class="section-head">
+        <h2 id="guide-title">요금표 기준 안내 (2026-12-29 기준)</h2>
+        <p>공개 공시·안내 요금을 정리한 참고표입니다. 실제 결제 전 각 사 공식 화면에서 한 번 더 확인하세요.</p>
+      </div>
+
+      <div class="rate-block">
+        <h3>GS25 반값택배 · CU 알뜰택배</h3>
+        <p>GS25↔GS25 / CU↔CU · 박스 포장 · 선불 · 물품가액 50만 원 이하 · 무게 5kg 이하</p>
+        <div class="table-scroll">
+          <table class="rate-table">
+            <thead>
+              <tr><th>서비스</th><th>구분</th><th>500g 이하</th><th>1kg 이하</th><th>5kg 이하</th></tr>
+            </thead>
+            <tbody>
+              <tr><td rowspan="2">GS25 반값택배 (80cm)</td><td>내륙↔내륙·제주↔제주</td><td>1,900원</td><td>2,300원</td><td>2,700원</td></tr>
+              <tr><td>제주↔내륙·내륙→도서</td><td>3,600원</td><td>4,000원</td><td>4,400원</td></tr>
+              <tr><td rowspan="2">CU 알뜰택배 (100cm)</td><td>내륙↔내륙·제주↔제주</td><td>1,800원</td><td>2,100원</td><td>2,700원</td></tr>
+              <tr><td>내륙↔제주·내륙↔도서</td><td>3,500원</td><td>3,800원</td><td>4,400원</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="rate-block">
+        <h3>GS25·CU 편의점 일반택배 (Postbox 국내택배)</h3>
+        <p>무게 구간별 동일권·타권·제주권 · 20kg 이하 · 세 변 합 160cm 이하 · 착불 +300원 · 도서지역 도선료 +4,000원 별도</p>
+        <div class="table-scroll">
+          <table class="rate-table">
+            <thead>
+              <tr><th>무게</th><th>동일권</th><th>타권</th><th>제주권</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>350g 이하</td><td>3,400원</td><td>3,900원</td><td>6,600원</td></tr>
+              <tr><td>500g 이하</td><td>3,900원</td><td>4,400원</td><td>7,100원</td></tr>
+              <tr><td>1kg 이하</td><td>4,500원</td><td>5,000원</td><td>8,000원</td></tr>
+              <tr><td>2kg 이하</td><td>5,100원</td><td>5,600원</td><td>8,600원</td></tr>
+              <tr><td>5kg 이하</td><td>5,700원</td><td>6,200원</td><td>9,200원</td></tr>
+              <tr><td>10kg 이하</td><td>7,200원</td><td>8,200원</td><td>10,700원</td></tr>
+              <tr><td>20kg 이하</td><td>9,000원</td><td>10,000원</td><td>12,000원</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="rate-block">
+        <h3>우체국택배 창구 (등기소포 · 익일배달)</h3>
+        <p>2025년 6월 1일 적용 · 동일권·타권 동일 요금 · 제주 D+2 동일 운임 · 30kg 이하 · 세 변 합 160cm 이하(한 변 100cm)</p>
+        <div class="table-scroll">
+          <table class="rate-table">
+            <thead>
+              <tr><th>3kg</th><th>5kg</th><th>7kg</th><th>10kg</th><th>15kg</th><th>20kg</th><th>25kg</th><th>30kg</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>4,000원</td><td>4,500원</td><td>5,000원</td><td>6,000원</td><td>7,000원</td><td>8,000원</td><td>11,000원</td><td>13,000원</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="rate-block">
+        <h3>CJ대한통운 방문택배 (개인 방문접수 표준운임)</h3>
+        <p>20kg 이하 · 세 변 합 160cm 이하(최장변 100cm) · 제주 운임 별도 · 도서산간 도선료 별도</p>
+        <div class="table-scroll">
+          <table class="rate-table">
+            <thead>
+              <tr><th>규격</th><th>무게·크기</th><th>일반 운임</th><th>제주 운임</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>극소형</td><td>2kg · 80cm 이하</td><td>5,000원</td><td>8,000원</td></tr>
+              <tr><td>소형</td><td>5kg · 100cm 이하</td><td>6,000원</td><td>9,000원</td></tr>
+              <tr><td>중형</td><td>10kg · 120cm 이하</td><td>7,000원</td><td>10,000원</td></tr>
+              <tr><td>대형</td><td>15kg · 140cm 이하</td><td>8,000원</td><td>11,000원</td></tr>
+              <tr><td>특대형</td><td>20kg · 160cm 이하</td><td>9,000원</td><td>12,000원</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="guide-grid">
+        <div>
+          <h3>요금 계산 공식</h3>
+          <ul>
+            <li>무게 = 박스·완충재·테이프까지 포함한 포장 후 무게</li>
+            <li>크기 = 가로 + 세로 + 높이 (cm)</li>
+            <li>무게 구간과 크기 구간 중 높은 단계 요금 적용</li>
+          </ul>
+        </div>
+        <div>
+          <h3>이용 불가 조건</h3>
+          <ul>
+            <li>GS25 반값: 5kg 초과 또는 80cm 초과</li>
+            <li>CU 알뜰: 5kg 초과 또는 100cm 초과</li>
+            <li>일반택배: 20kg 초과(우체국 30kg) 또는 160cm 초과</li>
+          </ul>
+        </div>
+        <div>
+          <h3>이용 안내</h3>
+          <ul>
+            <li>입력값은 서버로 전송되지 않고 이 브라우저에만 저장됩니다.</li>
+            <li>요금은 공시 기준이며 점포/예약 조건에 따라 달라질 수 있습니다.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="card faq-card" aria-labelledby="faq-title">
+      <div class="section-head">
+        <h2 id="faq-title">자주 묻는 질문</h2>
+        <p>반값택배 요금 차이, 무게·크기 계산, 우체국·CJ 요금, 저장 방식에 대해 자주 묻는 내용입니다.</p>
+      </div>
+      <div class="faq-list">
+        <details>
+          <summary>GS25 반값택배와 CU 알뜰택배 요금은 어떻게 다른가요?</summary>
+          <p>2026년 12월 기준 내륙↔내륙·제주↔제주 운임은 GS25 반값택배가 500g 이하 1,900원, 1kg 이하 2,300원, 5kg 이하 2,700원이고, CU 알뜰택배는 500g 이하 1,800원, 1kg 이하 2,100원, 5kg 이하 2,700원입니다. 제주·도서 방향은 GS25가 3,600원·4,000원·4,400원, CU가 3,500원·3,800원·4,400원입니다. 크기 제한은 GS25가 세 변 합 80cm 이하, CU가 100cm 이하로 다릅니다.</p>
+        </details>
+        <details>
+          <summary>택배 무게와 크기(세 변의 합)는 어떻게 계산하나요?</summary>
+          <p>무게는 박스·에어캡·테이프까지 포장을 마친 상태로 재고, 크기는 가로+세로+높이를 더한 세 변의 합(cm)으로 봅니다. 예를 들어 40×30×20cm 박스는 90cm입니다. 택배사는 무게 구간과 크기 구간 중 더 높은 쪽 요금을 적용하며, 반값·알뜰택배는 무게 5kg 이하에 GS25 80cm·CU 100cm 이하만 접수됩니다.</p>
+        </details>
+        <details>
+          <summary>우체국택배 창구 요금은 얼마인가요?</summary>
+          <p>2025년 6월 1일 적용 창구접수 등기소포(익일배달) 기준으로 80cm 이하 3kg 이하 4,000원, 100cm 이하 5kg 이하 4,500원, 120cm 이하 7kg 이하 5,000원·10kg 이하 6,000원·15kg 이하 7,000원·20kg 이하 8,000원, 160cm 이하 25kg 이하 11,000원·30kg 이하 13,000원입니다. 동일권·타권 구분 없이 같은 요금이고, 제주⇄육지 D+2일 배달도 같은 운임입니다.</p>
+        </details>
+        <details>
+          <summary>CJ대한통운 방문택배 표준운임은 얼마인가요?</summary>
+          <p>2026년 12월 기준 개인 방문접수 표준운임은 극소형(2kg·80cm 이하) 5,000원, 소형(5kg·100cm 이하) 6,000원, 중형(10kg·120cm 이하) 7,000원, 대형(15kg·140cm 이하) 8,000원, 특대형(20kg·160cm 이하) 9,000원입니다. 제주 운임은 8,000원부터 12,000원까지이며 도서산간 도선료는 별도입니다. 실제 운임은 CJ대한통운 배송운임검색 결과가 기준입니다.</p>
+        </details>
+        <details>
+          <summary>요금은 언제 기준이고, 입력한 값은 서버에 저장되나요?</summary>
+          <p>요금표는 2026년 12월 29일에 공개된 GS Postbox·CUpost·우정사업본부·CJ대한통운 안내를 기준으로 정리했으며, 점포·예약 조건, 할인·쿠폰, 도선료에 따라 실제 결제 금액은 달라질 수 있습니다. 입력한 무게·크기·지역·발송 유형은 서버로 전송되지 않고 이용자의 브라우저 localStorage에만 저장되며, 화면의 ‘입력 초기화’나 브라우저 사이트 데이터 삭제로 언제든 지울 수 있습니다.</p>
+        </details>
+      </div>
+    </section>
+
+    <a class="card cross-link" href="../index.html">
+      <span class="cross-link-text">
+        <strong>중고거래 실마진도 함께 계산해 보세요</strong>
+        <span>수수료·택배비·포장비까지 넣은 실제 순이익과 손익분기 판매가를 팔아남 실마진 계산기에서 계산합니다.</span>
+      </span>
+      <span class="btn btn-primary">실마진 계산기 →</span>
+    </a>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>© 2026 팔아남 · 택배비 최저가 비교 계산기</p>
+      <p><a href="../index.html">실마진 계산기</a> · <a href="../privacy.html">개인정보처리방침</a> · <a href="#top">맨 위로</a></p>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

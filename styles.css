@@ -346,6 +346,17 @@ legend { font-size: 0.82rem; color: var(--muted); font-weight: 700; margin-botto
   max-width: calc(100% - 32px); text-align: center;
 }
 
+/* ───── 홈 ↔ 택배비 비교 상호 링크 카드 ───── */
+.cross-link {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  text-decoration: none; color: var(--text);
+}
+.cross-link:hover { border-color: var(--primary); }
+.cross-link-text { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.cross-link-text strong { font-size: 1.05rem; letter-spacing: -0.02em; }
+.cross-link-text span { color: var(--muted); font-size: 0.86rem; }
+.cross-link .btn { flex: none; }
+
 /* ───── 반응형 ───── */
 @media (max-width: 900px) {
   .calc-grid { grid-template-columns: 1fr; }
@@ -365,6 +376,7 @@ legend { font-size: 0.82rem; color: var(--muted); font-weight: 700; margin-botto
   .link-actions { justify-content: flex-end; }
   .stats { grid-template-columns: repeat(2, 1fr); }
   .hero { padding-top: 30px; }
+  .cross-link { align-items: flex-start; }
 }
 
 @media (prefers-reduced-motion: reduce) {
