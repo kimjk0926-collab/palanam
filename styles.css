@@ -719,6 +719,13 @@ legend { font-size: 0.8rem; color: var(--muted); font-weight: 800; margin-bottom
   .card { scroll-margin-top: 118px; }
   .result { scroll-margin-top: 118px; }
   .hero-panel { display: none; }
+  /* 모바일 첫 화면에서 바로 계산기로 진입하도록 시각 순서를 히어로 → 계산기 → 광고로 바꾼다(DOM 순서는 그대로) */
+  main.wrap { display: flex; flex-direction: column; }
+  main.wrap > * { flex: none; }
+  main.wrap > .hero { order: 0; }
+  main.wrap > #calc { order: 1; }
+  main.wrap > .ad-top { order: 2; }
+  main.wrap > *:not(.hero):not(#calc):not(.ad-top) { order: 3; }
 }
 
 @media (max-width: 560px) {
