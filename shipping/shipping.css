@@ -1,7 +1,5 @@
 /* 팔아남 — 택배비 최저가 비교 계산기 전용 스타일
-   기본 토큰·레이아웃은 ../styles.css 를 그대로 상속합니다. */
-
-.nav a.is-active { background: var(--primary-soft); color: var(--primary); }
+   기본 토큰·레이아웃·탭 내비·테마 토글·결과 바 스타일은 ../styles.css 를 그대로 상속합니다. */
 
 /* ───── 결과 요약 ───── */
 .calc-form .field-group + .field-group { margin-top: 14px; }

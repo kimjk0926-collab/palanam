@@ -4,6 +4,7 @@
 
 **라이브 주소:** https://kimjk0926-collab.github.io/palanam/
 **택배비 최저가 비교 계산기:** https://kimjk0926-collab.github.io/palanam/shipping/
+**해외직구 관부가세·총액 계산기:** https://kimjk0926-collab.github.io/palanam/customs/
 
 ## 기능
 
@@ -15,11 +16,12 @@
 | 시세 메모 | 본 가격을 기록하면 최저·중간값·평균·최고 자동 계산, 한 번에 판매가로 넣기 |
 | 최근 계산 | 최대 20건 저장(localStorage), 불러오기·삭제 |
 | 택배비 최저가 비교 | GS25 반값택배·CU 알뜰택배·GS25/CU 편의점 일반택배·우체국택배·CJ대한통운 방문택배 요금 비교, 최저가·추천 배지 |
-| 저장 | 서버 없음. 입력값·메모·기록 전부 브라우저 localStorage에만 저장 |
+| 해외직구 관부가세·총액 계산기 | 상품가(USD·JPY·CNY·EUR·KRW)+현지배송비+국제배송비+환율(수정 가능) → 목록통관(미국 $200·그 외 $150)/일반통관($150) 면세 한도 자동 판별, 예상 관세·부가세(10%)·최종 총액(KRW)·면세까지 남은/초과 금액, 인기 품목 원클릭 프리셋 |
+| 저장 | 서버 없음. 입력값·메모·기록·테마 설정 전부 브라우저 localStorage에만 저장 |
 | 포장용품 추천 | 택배 포장에 자주 쓰는 3종(뽁뽁이·소형박스·테이프) 쿠팡파트너스 제휴 링크 |
 | 이미지 배너 | 상단(포장용품 3종)·중간(데스크 키보드 3종) 이미지 배너 6종, 접속·새로고침마다 랜덤 로테이션(`ad-rotate.js`) + ‘다른 추천 보기’ 즉시 교체 |
 | 다이나믹 배너 | 하단 전용 슬롯에 쿠팡 파트너스 공식 다이나믹 배너(carousel 680×140, id=1074569 · `AF1566073`) — `coupang-dynamic.js`가 공식 엔진 `ads-partners.coupang.com/g.js`로 렌더링, 모바일 폭에 반응형 |
-| 디자인 | 모바일 우선 반응형, 다크 모드, 외부 폰트/CDN 없음 |
+| 디자인 | 스티키 탭 내비(실마진·택배비·관부가세), 라이트/다크 토글(`theme.js`), 강조 숫자 카드·구성 비율 바·한 줄 요약 복사, 모바일 360px 대응, 외부 폰트/CDN 없음 |
 
 수수료 기본값은 공개 안내를 참고한 값이며 화면에서 직접 고칠 수 있습니다. 정산 전에는 실제 플랫폼 화면의 수수료를 확인하세요.
 
@@ -27,10 +29,12 @@
 
 ```
 index.html          # 계산기·검색·시세 메모·안내 (단일 페이지)
-styles.css          # 반응형 + 다크 모드
+styles.css          # 공통 디자인 시스템 (스티키 탭·테마 토큰·강조 카드·구성 비율 바·반응형)
+theme.js            # 라이트/다크 테마 토글 (localStorage `palnam.theme`, html[data-theme])
 core.js             # 순수 계산/링크/포맷 로직 (DOM 의존 없음, UMD)
 app.js              # DOM 연결 (계산 로직은 core.js에 위임)
 shipping/           # 택배비 최저가 비교 계산기 (index.html, core.js, app.js, shipping.css)
+customs/            # 해외직구 관부가세·총액 계산기 (index.html, core.js, app.js, customs.css)
 privacy.html        # 개인정보처리방침 (localStorage만 사용 고지)
 favicon.svg
 site.webmanifest    # PWA 매니페스트

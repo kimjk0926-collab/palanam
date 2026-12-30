@@ -465,6 +465,43 @@
     return lines.join('\n');
   }
 
+  /* 요금 비교 바: 이용 가능한 서비스의 요금을 최고가 대비 비율로 */
+  function feeSegments(res) {
+    if (!res || !res.ok || !res.results) return [];
+    var max = 0;
+    var i;
+    for (i = 0; i < res.results.length; i++) {
+      if (res.results[i].available && res.results[i].fee > max) max = res.results[i].fee;
+    }
+    var out = [];
+    for (i = 0; i < res.results.length; i++) {
+      var r = res.results[i];
+      if (!r.available || max <= 0) continue;
+      out.push({
+        id: r.id,
+        label: r.name,
+        value: r.fee,
+        pct: Math.max(4, Math.round((r.fee / max) * 1000) / 10),
+        cls: r.badgeLowest ? 'is-profit' : (r.badgeRecommended ? 'is-b1' : 'is-b5'),
+        badgeLowest: !!r.badgeLowest
+      });
+    }
+    return out;
+  }
+
+  /* 비교 메모에 붙여넣기 좋은 한 줄 요약 */
+  function oneLineSummary(res) {
+    if (!res || !res.ok) return '';
+    var inp = res.input;
+    var parts = ['[팔아남 택배비] ' + formatKg(inp.weightKg) + ' · 세 변 합 ' + inp.dimSum + 'cm · ' + inp.regionName + ' · ' + inp.shipTypeName];
+    if (res.lowest) parts.push('최저 ' + res.lowest.names.join(' / ') + ' ' + formatWon(res.lowest.fee));
+    else parts.push('이용 가능한 택배 없음');
+    if (res.recommended) parts.push('추천 ' + res.recommended.names.join(' / ') + ' ' + formatWon(res.recommended.fee));
+    if (res.savingVsCj !== null && res.savingVsCj > 0) parts.push('CJ 대비 ' + formatWon(res.savingVsCj) + ' 절약');
+    parts.push(RATES_ASOF + ' 기준');
+    return parts.join(' · ');
+  }
+
   return {
     RATES_ASOF: RATES_ASOF,
     REGIONS: REGIONS,
@@ -476,6 +513,8 @@
     formatKg: formatKg,
     packingPlan: packingPlan,
     calcShipping: calcShipping,
-    summaryText: summaryText
+    summaryText: summaryText,
+    feeSegments: feeSegments,
+    oneLineSummary: oneLineSummary
   };
 });

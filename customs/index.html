@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>해외직구 관부가세·총액 계산기 — 목록통관 면세 한도 $200/$150 | 팔아남</title>
+  <meta name="description" content="알리·테무·타오바오·아마존·일본 직구 상품가와 배송비를 넣으면 목록통관·일반통관 면세 한도(미국 $200, 그 외 $150)와 대표 관세율, 부가세 10%를 반영한 예상 관부가세·최종 총액(KRW)을 바로 계산합니다. 무료, 가입 없음.">
+  <meta name="theme-color" content="#2563eb">
+  <link rel="canonical" href="https://kimjk0926-collab.github.io/palanam/customs/">
+  <meta property="og:title" content="해외직구 관부가세·총액 계산기 — 팔아남">
+  <meta property="og:description" content="상품가·배송비·환율만 넣으면 면세 한도($200/$150) 판정과 예상 관세·부가세·최종 총액을 계산. 무료, 가입 없음.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kimjk0926-collab.github.io/palanam/customs/">
+  <meta property="og:site_name" content="팔아남">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="해외직구 관부가세·총액 계산기 — 팔아남">
+  <meta name="twitter:description" content="상품가·배송비·환율만 넣으면 면세 한도 판정과 예상 관세·부가세·최종 총액을 계산.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "해외직구 관부가세·총액 계산기 — 팔아남",
+    "alternateName": "팔아남 관부가세 계산기",
+    "url": "https://kimjk0926-collab.github.io/palanam/customs/",
+    "description": "알리·테무·타오바오·아마존·일본 직구 상품가와 배송비를 넣으면 목록통관·일반통관 면세 한도(미국 $200, 그 외 $150)와 대표 관세율, 부가세 10%를 반영한 예상 관부가세·최종 총액(KRW)을 바로 계산합니다. 무료, 가입 없음.",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript",
+    "inLanguage": "ko",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "KRW"
+    },
+    "featureList": [
+      "해외직구 관부가세·총액 계산기",
+      "목록통관(미국 $200·그 외 $150)·일반통관 면세 한도 자동 판별",
+      "상품가 USD·JPY·CNY·EUR·KRW 및 환율 수정",
+      "품목별 대표 관세율과 부가세 10% 반영",
+      "인기 품목 원클릭 프리셋"
+    ],
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "팔아남",
+      "url": "https://kimjk0926-collab.github.io/palanam/"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "해외직구 면세 한도는 얼마인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "개인이 자가사용으로 들여오는 특송물품은 물품가격이 미화 150달러($150) 이하(미국발 물품은 200달러, $200 이하)면 목록통관으로 관세와 부가세가 면제됩니다. 물품가격에는 상품가 대금과 현지 세금·현지 배송비가 포함되고 우리나라로 오는 국제배송비는 제외됩니다. 건강기능식품·식품·의약품처럼 목록통관이 배제되는 품목은 미국발이어도 일반통관 기준인 150달러($150)까지만 면세됩니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "관세와 부가세는 어떻게 계산하나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "면세 한도를 1달러라도 넘으면 초과분이 아니라 전체 금액에 과세됩니다. 과세가격(과세환율로 환산한 물품가 + 국제배송비)에 품목별 관세율을 곱해 관세를 계산하고, (과세가격 + 관세)의 10%를 부가세로 더합니다. 예를 들어 미국 외 국가에서 200달러짜리 의류를 국제배송비 20달러로 구매하면 과세가격 308,000원(환율 1,400원)에 관세 13% 40,040원, 부가세 34,804원으로 관부가세는 74,844원, 최종 총액은 382,844원입니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "목록통관이 안 되는 품목은 무엇인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "의약품·한약재·건강기능식품(영양제)·식품류·주류·담배·농림축수산물 등 검역대상 물품과 기능성 화장품 등은 목록통관이 배제되어 일반통관(수입신고)을 거쳐야 합니다. 목록통관 배제 품목은 미국발이어도 면세 한도 150달러가 적용되며, 일반 화장품·의류·신발·전자기기 등은 목록통관이 가능합니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "품목별 관세율은 어떻게 다르나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "대표적인 기본 관세율은 의류·신발 13%, 가방·시계·완구·건강기능식품 8%, 일반 화장품 6.5%, 노트북·태블릿·휴대폰·카메라 0%입니다. 실제 세율은 세관의 품목분류(HS코드)와 원산지에 따라 달라지며, 미국·EU 등 FTA 체결국에서 생산된 물품은 원산지 증빙으로 관세를 면제(0%)받을 수 있습니다(부가세 10%는 부과)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "환율은 어떤 기준이고 입력한 값은 저장되나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "관세 계산에는 관세청이 매주 고시하는 과세환율(전주 평균 매매기준율)을 사용합니다. 팔아남의 통화별 환율과 품목별 관세율은 참고용 기본값이며 실제 고시환율·세관 품목분류에 따라 달라질 수 있으므로 화면에서 직접 수정해 계산하세요. 입력값은 서버로 전송되지 않고 이용자의 브라우저 localStorage에만 저장됩니다."
+        }
+      }
+    ]
+  }
+  </script>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="../site.webmanifest">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="customs.css">
+  <script src="../theme.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#calc">계산기로 건너뛰기</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html" aria-label="팔아남 홈">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <rect x="2" y="2" width="28" height="28" rx="9" fill="currentColor"/>
+          <path d="M9 21.5l5-5.2 3.4 3.1L24 12" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="24" cy="12" r="2.2" fill="#fff"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">팔아남</span>
+          <span class="brand-sub">해외직구 관부가세 계산기</span>
+        </span>
+      </a>
+      <nav class="tab-nav" aria-label="도구 전환">
+        <a class="tab-link" href="../index.html"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 19V9m5 10V5m5 14v-8m5 8V8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>실마진</a>
+        <a class="tab-link" href="../shipping/"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7zM7 18a2 2 0 1 0 4 0 2 2 0 0 0-4 0zm8 0a2 2 0 1 0 4 0 2 2 0 0 0-4 0z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>택배비</a>
+        <a class="tab-link is-active" href="./" aria-current="page"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 8l8-4 8 4v9l-8 4-8-4zM4 8l8 4 8-4M12 12v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>관부가세</a>
+      </nav>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="다크 모드로 전환" aria-pressed="false" title="다크 모드로 전환">
+        <svg class="ico-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="ico-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.2A8.2 8.2 0 1 1 9.8 4a6.6 6.6 0 0 0 10.2 10.2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="top" class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="hero-kicker"><span class="page-pill">관부가세</span>해외직구 · 관세 · 부가세 · 목록통관</p>
+        <h1 id="hero-title">관부가세, 결제 전에 총액부터.</h1>
+        <p class="hero-desc">알리·테무·타오바오·아마존·일본 직구 상품가와 배송비를 넣으면 <strong>면세 한도($200/$150)</strong>와 <strong>예상 관세·부가세·최종 총액</strong>을 바로 계산합니다.</p>
+        <ul class="hero-badges" aria-label="특징">
+          <li>무료</li>
+          <li>가입 없음</li>
+          <li>기기에만 저장</li>
+        </ul>
+      </div>
+      <div class="hero-panel" aria-hidden="true">
+        <div class="hero-stat"><span>면세 한도</span><strong>미국 $200 · 그 외 $150</strong></div>
+        <div class="hero-stat"><span>통화</span><strong>USD·JPY·CNY·EUR·KRW</strong></div>
+        <div class="hero-stat"><span>비용</span><strong>무료 · 가입 없음</strong></div>
+      </div>
+      <nav class="page-jump" aria-label="페이지 내 바로가기">
+        <a href="#calc">계산기</a>
+        <a href="#guide">기준 안내</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </section>
+
+    <!-- 광고 슬롯 top: 쿠팡파트너스 택배 포장용품 3종 (AF1566073) · 이미지 배너 3종 랜덤 로테이션
+         - ad-rotate.js: 접속·새로고침마다 [data-ad-slot="top"] 안 .ad-banner-card 순서를 섞고 첫 배너를 is-featured로 강조
+         - 공식 쿠팡 다이나믹 배너(partners.coupang.com) 교체 지점: 위젯 코드를 받으면 이 <aside data-ad-slot="top"> 내부를 통째로 교체 -->
+    <aside class="ad-slot ad-banner ad-top" data-ad-slot="top" aria-label="광고">
+      <div class="ad-banner-head">
+        <span class="ad-label">광고</span>
+        <p class="ad-banner-title">직구 배송 전에 챙기는 포장용품</p>
+      </div>
+      <div class="ad-banner-stage" data-ad-pool="packing">
+        <a class="ad-banner-card" data-ad-id="aircap" href="https://link.coupang.com/a/jQ4DikKAW4" target="_blank" rel="sponsored noopener noreferrer">
+          <picture>
+            <source type="image/webp" srcset="../assets/banners/aircap.webp">
+            <img src="../assets/banners/aircap.png" alt="택배 에어캡 뽁뽁이 롤 — 쿠팡에서 보기" width="800" height="400" loading="eager" decoding="async">
+          </picture>
+          <span class="ad-banner-copy">
+            <span class="ad-banner-name">택배 에어캡 뽁뽁이 롤</span>
+            <span class="ad-banner-cta">쿠팡에서 보기 →</span>
+          </span>
+        </a>
+        <a class="ad-banner-card" data-ad-id="box" href="https://link.coupang.com/a/jQ4DVSXfEq" target="_blank" rel="sponsored noopener noreferrer">
+          <picture>
+            <source type="image/webp" srcset="../assets/banners/box.webp">
+            <img src="../assets/banners/box.png" alt="소형 택배 포장박스 — 쿠팡에서 보기" width="800" height="400" loading="eager" decoding="async">
+          </picture>
+          <span class="ad-banner-copy">
+            <span class="ad-banner-name">소형 택배 포장박스</span>
+            <span class="ad-banner-cta">쿠팡에서 보기 →</span>
+          </span>
+        </a>
+        <a class="ad-banner-card" data-ad-id="tape" href="https://link.coupang.com/a/jQ4EzSNA8O" target="_blank" rel="sponsored noopener noreferrer">
+          <picture>
+            <source type="image/webp" srcset="../assets/banners/tape.webp">
+            <img src="../assets/banners/tape.png" alt="투명 박스테이프·커터기 — 쿠팡에서 보기" width="800" height="400" loading="eager" decoding="async">
+          </picture>
+          <span class="ad-banner-copy">
+            <span class="ad-banner-name">투명 박스테이프·커터기</span>
+            <span class="ad-banner-cta">쿠팡에서 보기 →</span>
+          </span>
+        </a>
+      </div>
+      <div class="ad-banner-foot">
+        <p class="ad-banner-disclosure">이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+        <button type="button" class="ad-banner-shuffle" data-ad-shuffle hidden>다른 추천 보기 ↻</button>
+      </div>
+    </aside>
+
+    <section id="calc" class="card calc-card" aria-labelledby="calc-title">
+      <div class="section-head">
+        <h2 id="calc-title">해외직구 관부가세·총액 계산기</h2>
+        <p>상품가와 배송비, 환율만 넣으면 면세 한도 판정과 예상 관세·부가세·최종 총액(KRW)을 바로 계산합니다.</p>
+      </div>
+
+      <div class="calc-grid">
+        <form id="customsForm" class="calc-form" novalidate>
+          <fieldset class="field-group">
+            <legend>발송 국가</legend>
+            <div class="chips">
+              <label class="chip">
+                <input type="radio" name="country" id="ct-us" value="us" checked>
+                <span>미국 <small>목록 $200</small></span>
+              </label>
+              <label class="chip">
+                <input type="radio" name="country" id="ct-other" value="other">
+                <span>미국 외 <small>목록 $150</small></span>
+              </label>
+            </div>
+            <p class="hint">미국발 목록통관만 면세 한도 $200이에요. 일반통관은 미국발이어도 $150 기준입니다.</p>
+          </fieldset>
+
+          <fieldset class="field-group">
+            <legend>인기 품목 프리셋 (원클릭)</legend>
+            <div class="chips">
+              <label class="chip">
+                <input type="radio" name="category" id="cat-electronics" value="electronics" checked>
+                <span>전자기기/태블릿 <small>0%</small></span>
+              </label>
+              <label class="chip">
+                <input type="radio" name="category" id="cat-apparel" value="apparel">
+                <span>의류/신발 <small>13%</small></span>
+              </label>
+              <label class="chip">
+                <input type="radio" name="category" id="cat-supplement" value="supplement">
+                <span>영양제/건기식 <small>8%</small></span>
+              </label>
+              <label class="chip">
+                <input type="radio" name="category" id="cat-cosmetics" value="cosmetics">
+                <span>화장품 <small>6.5%</small></span>
+              </label>
+              <label class="chip">
+                <input type="radio" name="category" id="cat-toys" value="toys">
+                <span>완구/취미 <small>8%</small></span>
+              </label>
+              <label class="chip">
+                <input type="radio" name="category" id="cat-other" value="other">
+                <span>기타 <small>8%</small></span>
+              </label>
+            </div>
+            <p class="hint-inline" id="categoryNote">전자기기/태블릿 · 관세 0%</p>
+          </fieldset>
+
+          <fieldset class="field-group">
+            <legend>통관 유형</legend>
+            <div class="chips">
+              <label class="chip">
+                <input type="radio" name="clearance" id="cl-auto" value="auto" checked>
+                <span>자동 판별</span>
+              </label>
+              <label class="chip">
+                <input type="radio" name="clearance" id="cl-list" value="list">
+                <span>목록통관</span>
+              </label>
+              <label class="chip">
+                <input type="radio" name="clearance" id="cl-general" value="general">
+                <span>일반통관</span>
+              </label>
+            </div>
+            <p class="hint">‘자동 판별’은 품목에 따라 목록통관(미국 $200·그 외 $150)과 일반통관($150)을 자동으로 고릅니다.</p>
+          </fieldset>
+
+          <fieldset class="field-group">
+            <legend>통화</legend>
+            <div class="chips">
+              <label class="chip">
+                <input type="radio" name="currency" id="cur-usd" value="usd" checked>
+                <span>USD $</span>
+              </label>
+              <label class="chip">
+                <input type="radio" name="currency" id="cur-jpy" value="jpy">
+                <span>JPY ¥</span>
+              </label>
+              <label class="chip">
+                <input type="radio" name="currency" id="cur-cny" value="cny">
+                <span>CNY ¥</span>
+              </label>
+              <label class="chip">
+                <input type="radio" name="currency" id="cur-eur" value="eur">
+                <span>EUR €</span>
+              </label>
+              <label class="chip">
+                <input type="radio" name="currency" id="cur-krw" value="krw">
+                <span>KRW ₩</span>
+              </label>
+            </div>
+            <p class="hint">상품가·배송비는 선택한 통화 기준으로 입력하세요. 통화를 바꾸면 참고 환율이 자동으로 채워집니다.</p>
+          </fieldset>
+
+          <div class="field-grid cols-2">
+            <div class="field">
+              <label for="itemPrice">상품가 <span class="unit" id="priceUnit">USD</span></label>
+              <input id="itemPrice" name="itemPrice" type="text" inputmode="decimal" autocomplete="off" placeholder="예: 199" aria-describedby="itemPriceErr">
+              <p class="field-error" id="itemPriceErr" hidden></p>
+            </div>
+            <div class="field">
+              <label for="localShipping">현지배송비 <span class="unit" id="localUnit">USD</span></label>
+              <input id="localShipping" name="localShipping" type="text" inputmode="decimal" autocomplete="off" placeholder="0" aria-describedby="localShippingErr">
+              <p class="hint-inline">발송국 내 배송비·현지 세금 포함</p>
+              <p class="field-error" id="localShippingErr" hidden></p>
+            </div>
+            <div class="field">
+              <label for="intlShipping">국제배송비 <span class="unit" id="intlUnit">USD</span></label>
+              <input id="intlShipping" name="intlShipping" type="text" inputmode="decimal" autocomplete="off" placeholder="예: 20" aria-describedby="intlShippingErr">
+              <p class="hint-inline">우리나라로 오는 운임 · 면세 판정에는 제외</p>
+              <p class="field-error" id="intlShippingErr" hidden></p>
+            </div>
+            <div class="field">
+              <label for="exchangeRate">환율 <span class="unit" id="rateUnit">원 / 1 USD</span></label>
+              <input id="exchangeRate" name="exchangeRate" type="text" inputmode="decimal" autocomplete="off" placeholder="예: 1400" aria-describedby="exchangeRateErr rateHint">
+              <p class="hint-inline" id="rateHint">면세 한도 판정에도 같은 환율을 사용해요.</p>
+              <p class="field-error" id="exchangeRateErr" hidden></p>
+            </div>
+            <div class="field">
+              <label for="dutyRate">관세율 <span class="unit">%</span></label>
+              <input id="dutyRate" name="dutyRate" type="text" inputmode="decimal" autocomplete="off" placeholder="예: 8" aria-describedby="dutyRateErr">
+              <p class="hint-inline">프리셋 선택 시 자동 입력 · 직접 수정 가능</p>
+              <p class="field-error" id="dutyRateErr" hidden></p>
+            </div>
+            <div class="field">
+              <span class="label-like">부가세율 <span class="unit">%</span></span>
+              <div class="fixed-rate">10% <small>고정 · (과세가격 + 관세) × 10%</small></div>
+            </div>
+          </div>
+
+          <div class="form-foot">
+            <button type="button" id="resetCustoms" class="btn btn-ghost">입력 초기화</button>
+          </div>
+        </form>
+
+        <div class="result" id="resultPanel" aria-live="polite">
+          <p class="result-empty" id="resultEmpty">상품가와 배송비를 입력하면
+예상 관부가세와 최종 총액이 바로 계산됩니다.</p>
+
+          <div id="resultBody" hidden>
+            <div class="net-box" id="totalBox">
+              <span class="net-label" id="totalLabel">최종 예상 총액 (관부가세 포함)</span>
+              <strong class="net-value" id="totalKrw">—</strong>
+              <div class="net-meta">
+                <span>관부가세 <b id="totalTaxKrw">—</b></span>
+                <span>실효세율 <b id="effectiveRate">—</b></span>
+              </div>
+              <div class="net-badges"><span class="net-badge" id="clearanceBadge">—</span></div>
+            </div>
+
+            <dl class="breakdown">
+              <div><dt>입력 <small>상품가 + 현지배송 + 국제배송</small></dt><dd id="bdInput">—</dd></div>
+              <div><dt>물품가액 <small>상품가 + 현지배송비</small></dt><dd id="bdItem">—</dd></div>
+              <div><dt>국제배송비</dt><dd id="bdIntl">—</dd></div>
+              <div><dt>과세가격 (CIF) <small>물품가액 + 국제배송비</small></dt><dd id="bdAssessment">—</dd></div>
+              <div><dt>관세 <small id="dutyDetail">—</small></dt><dd id="bdDuty">—</dd></div>
+              <div><dt>부가세 <small id="vatDetail">—</small></dt><dd id="bdVat">—</dd></div>
+              <div><dt>관부가세 합계</dt><dd id="bdTotalTax">—</dd></div>
+              <div class="total"><dt>최종 예상 총액</dt><dd id="bdTotal">—</dd></div>
+            </dl>
+
+            <div class="bars" id="customsBars" hidden></div>
+
+            <div class="limit-box">
+              <p class="limit-text" id="limitText">—</p>
+              <p class="limit-status" id="limitStatus">—</p>
+            </div>
+            <p class="hint method-note" id="methodNote" hidden></p>
+
+            <div class="result-actions">
+              <button type="button" id="copyResult" class="btn btn-primary">결과 복사</button>
+              <button type="button" id="copyOneLine" class="btn">한 줄 요약 복사</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="disclaimer">환율과 관세율은 참고용 기본값이며 실제 고시환율·세관 품목분류에 따라 다를 수 있습니다. 기준일 2026-12-30 · 목록통관 면세 한도는 물품가격 기준(미국 $200, 그 외 $150)이며 국제배송비는 제외, 한도 초과 시 과세가격(물품가 + 국제배송비) 전체에 관세·부가세가 부과됩니다.</p>
+    </section>
+
+    <!-- 광고 슬롯 mid: 쿠팡파트너스 데스크 키보드 3종 (AF1566073) · 이미지 배너 3종 랜덤 로테이션
+         - ad-rotate.js: 접속·새로고침마다 [data-ad-slot="mid"] 안 .ad-banner-card 순서를 섞고 첫 배너를 is-featured로 강조
+         - 공식 쿠팡 다이나믹 배너(partners.coupang.com) 교체 지점: 위젯 코드를 받으면 이 <aside data-ad-slot="mid"> 내부를 통째로 교체 -->
+    <aside class="ad-slot ad-banner ad-mid" data-ad-slot="mid" aria-label="광고">
+      <div class="ad-banner-head">
+        <span class="ad-label">광고</span>
+        <p class="ad-banner-title">데스크 키보드 추천</p>
+      </div>
+      <div class="ad-banner-stage" data-ad-pool="keyboard">
+        <a class="ad-banner-card" data-ad-id="mxkeys" href="https://link.coupang.com/a/jQxDixvxYa" target="_blank" rel="sponsored noopener noreferrer">
+          <picture>
+            <source type="image/webp" srcset="../assets/banners/mxkeys.webp">
+            <img src="../assets/banners/mxkeys.png" alt="로지텍 MX KEYS S — 쿠팡에서 보기" width="800" height="400" loading="lazy" decoding="async">
+          </picture>
+          <span class="ad-banner-copy">
+            <span class="ad-banner-name">로지텍 MX KEYS S</span>
+            <span class="ad-banner-cta">쿠팡에서 보기 →</span>
+          </span>
+        </a>
+        <a class="ad-banner-card" data-ad-id="gk893b" href="https://link.coupang.com/a/jQxDQDOWHY" target="_blank" rel="sponsored noopener noreferrer">
+          <picture>
+            <source type="image/webp" srcset="../assets/banners/gk893b.webp">
+            <img src="../assets/banners/gk893b.png" alt="한성 GK893B PRO — 쿠팡에서 보기" width="800" height="400" loading="lazy" decoding="async">
+          </picture>
+          <span class="ad-banner-copy">
+            <span class="ad-banner-name">한성 GK893B PRO</span>
+            <span class="ad-banner-cta">쿠팡에서 보기 →</span>
+          </span>
+        </a>
+        <a class="ad-banner-card" data-ad-id="aulaf87" href="https://link.coupang.com/a/jQxEolKhLE" target="_blank" rel="sponsored noopener noreferrer">
+          <picture>
+            <source type="image/webp" srcset="../assets/banners/aulaf87.webp">
+            <img src="../assets/banners/aulaf87.png" alt="AULA F87 Pro — 쿠팡에서 보기" width="800" height="400" loading="lazy" decoding="async">
+          </picture>
+          <span class="ad-banner-copy">
+            <span class="ad-banner-name">AULA F87 Pro</span>
+            <span class="ad-banner-cta">쿠팡에서 보기 →</span>
+          </span>
+        </a>
+      </div>
+      <div class="ad-banner-foot">
+        <p class="ad-banner-disclosure">이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+        <button type="button" class="ad-banner-shuffle" data-ad-shuffle hidden>다른 추천 보기 ↻</button>
+      </div>
+    </aside>
+
+    <!-- 제휴 추천: 쿠팡파트너스 링크 3종 (AF1566073) -->
+    <aside class="card affiliate-card" id="packing" aria-labelledby="affiliate-title">
+      <span class="badge">포장용품 추천</span>
+      <h2 id="affiliate-title">직구 물품 받을 때 챙기는 포장용품</h2>
+      <p class="affiliate-sub">국내 재배송·반품 포장에 자주 쓰는 3가지예요.</p>
+      <ul class="affiliate-list">
+        <li>
+          <a class="affiliate-link" href="https://link.coupang.com/a/jQ4DikKAW4" target="_blank" rel="sponsored noopener noreferrer">
+            <span class="affiliate-name">택배 에어캡 뽁뽁이 롤</span>
+            <span class="affiliate-cta">쿠팡에서 보기 →</span>
+          </a>
+        </li>
+        <li>
+          <a class="affiliate-link" href="https://link.coupang.com/a/jQ4DVSXfEq" target="_blank" rel="sponsored noopener noreferrer">
+            <span class="affiliate-name">소형 택배 포장박스</span>
+            <span class="affiliate-cta">쿠팡에서 보기 →</span>
+          </a>
+        </li>
+        <li>
+          <a class="affiliate-link" href="https://link.coupang.com/a/jQ4EzSNA8O" target="_blank" rel="sponsored noopener noreferrer">
+            <span class="affiliate-name">투명 박스테이프·커터기</span>
+            <span class="affiliate-cta">쿠팡에서 보기 →</span>
+          </a>
+        </li>
+      </ul>
+      <p class="affiliate-disclosure">이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    </aside>
+
+    <section id="guide" class="card" aria-labelledby="guide-title">
+      <div class="section-head">
+        <h2 id="guide-title">면세 한도·관세율 기준 안내 (2026-12-30 기준)</h2>
+        <p>관세청 공개 안내를 정리한 참고표입니다. 환율과 관세율은 참고용 기본값이며 실제 고시환율·세관 품목분류에 따라 다를 수 있습니다.</p>
+      </div>
+
+      <div class="rate-block">
+        <h3>면세 한도 (물품가격 기준 · 국제배송비 제외)</h3>
+        <p>물품가격 = 상품가 + 현지 세금 + 현지 배송비. 한도를 넘으면 초과분이 아니라 과세가격(물품가 + 국제배송비) 전체에 과세됩니다.</p>
+        <div class="table-scroll">
+          <table class="rate-table">
+            <thead>
+              <tr><th>통관 방식</th><th>발송 국가</th><th>면세 한도</th><th>비고</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>목록통관</td><td>미국</td><td>$200 이하</td><td>자가사용 · 목록통관 배제 품목 제외</td></tr>
+              <tr><td>목록통관</td><td>미국 외 국가</td><td>$150 이하</td><td>자가사용 · 목록통관 배제 품목 제외</td></tr>
+              <tr><td>일반통관 (수입신고)</td><td>미국 포함 모든 국가</td><td>$150 이하</td><td>목록통관 배제 품목·한도 초과 물품</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="rate-block">
+        <h3>인기 품목 대표 관세율 (참고용 기본값)</h3>
+        <p>부가세는 과세 시 모든 품목 10%가 더해집니다. 실제 세율은 HS코드·원산지(FTA)에 따라 달라집니다.</p>
+        <div class="table-scroll">
+          <table class="rate-table">
+            <thead>
+              <tr><th>품목</th><th>대표 관세율</th><th>부가세</th><th>목록통관</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>전자기기/태블릿 (노트북·휴대폰·카메라)</td><td>0%</td><td>10%</td><td>가능</td></tr>
+              <tr><td>의류/신발</td><td>13%</td><td>10%</td><td>가능</td></tr>
+              <tr><td>영양제/건강기능식품</td><td>8%</td><td>10%</td><td>배제 → 일반통관</td></tr>
+              <tr><td>화장품 (일반)</td><td>6.5%</td><td>10%</td><td>가능 (기능성 화장품은 배제)</td></tr>
+              <tr><td>완구/취미</td><td>8%</td><td>10%</td><td>가능</td></tr>
+              <tr><td>기타 일반 공산품</td><td>8%</td><td>10%</td><td>가능</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="guide-grid">
+        <div>
+          <h3>관부가세 계산 공식</h3>
+          <ul>
+            <li>물품가액 = 상품가 + 현지배송비 (면세 한도 판정)</li>
+            <li>과세가격(CIF) = 물품가액 + 국제배송비</li>
+            <li>관세 = 과세가격 × 관세율</li>
+            <li>부가세 = (과세가격 + 관세) × 10%</li>
+            <li>최종 총액 = 과세가격 + 관세 + 부가세</li>
+          </ul>
+        </div>
+        <div>
+          <h3>목록통관 배제 품목 (예시)</h3>
+          <ul>
+            <li>의약품·한약재·건강기능식품(영양제)</li>
+            <li>식품류·주류·담배류</li>
+            <li>농림축수산물 등 검역대상 물품</li>
+            <li>기능성 화장품·태반·스테로이드 함유 화장품</li>
+          </ul>
+        </div>
+        <div>
+          <h3>이용 안내</h3>
+          <ul>
+            <li>환율·관세율은 참고용 기본값이며 실제 고시환율·세관 품목분류에 따라 다를 수 있습니다.</li>
+            <li>입력값은 서버로 전송되지 않고 이 브라우저에만 저장됩니다.</li>
+            <li>같은 날 같은 주소로 들어오는 여러 건은 합산 과세될 수 있습니다.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="card faq-card" aria-labelledby="faq-title">
+      <div class="section-head">
+        <h2 id="faq-title">자주 묻는 질문</h2>
+        <p>면세 한도, 관세·부가세 계산법, 목록통관 배제 품목, 환율 기준에 대해 자주 묻는 내용입니다.</p>
+      </div>
+      <div class="faq-list">
+        <details>
+          <summary>해외직구 면세 한도는 얼마인가요?</summary>
+          <p>개인이 자가사용으로 들여오는 특송물품은 물품가격이 미화 150달러($150) 이하(미국발 물품은 200달러, $200 이하)면 목록통관으로 관세와 부가세가 면제됩니다. 물품가격에는 상품가 대금과 현지 세금·현지 배송비가 포함되고 우리나라로 오는 국제배송비는 제외됩니다. 건강기능식품·식품·의약품처럼 목록통관이 배제되는 품목은 미국발이어도 일반통관 기준인 150달러($150)까지만 면세됩니다.</p>
+        </details>
+        <details>
+          <summary>관세와 부가세는 어떻게 계산하나요?</summary>
+          <p>면세 한도를 1달러라도 넘으면 초과분이 아니라 전체 금액에 과세됩니다. 과세가격(과세환율로 환산한 물품가 + 국제배송비)에 품목별 관세율을 곱해 관세를 계산하고, (과세가격 + 관세)의 10%를 부가세로 더합니다. 예를 들어 미국 외 국가에서 200달러짜리 의류를 국제배송비 20달러로 구매하면 과세가격 308,000원(환율 1,400원)에 관세 13% 40,040원, 부가세 34,804원으로 관부가세는 74,844원, 최종 총액은 382,844원입니다.</p>
+        </details>
+        <details>
+          <summary>목록통관이 안 되는 품목은 무엇인가요?</summary>
+          <p>의약품·한약재·건강기능식품(영양제)·식품류·주류·담배·농림축수산물 등 검역대상 물품과 기능성 화장품 등은 목록통관이 배제되어 일반통관(수입신고)을 거쳐야 합니다. 목록통관 배제 품목은 미국발이어도 면세 한도 150달러가 적용되며, 일반 화장품·의류·신발·전자기기 등은 목록통관이 가능합니다.</p>
+        </details>
+        <details>
+          <summary>품목별 관세율은 어떻게 다르나요?</summary>
+          <p>대표적인 기본 관세율은 의류·신발 13%, 가방·시계·완구·건강기능식품 8%, 일반 화장품 6.5%, 노트북·태블릿·휴대폰·카메라 0%입니다. 실제 세율은 세관의 품목분류(HS코드)와 원산지에 따라 달라지며, 미국·EU 등 FTA 체결국에서 생산된 물품은 원산지 증빙으로 관세를 면제(0%)받을 수 있습니다(부가세 10%는 부과).</p>
+        </details>
+        <details>
+          <summary>환율은 어떤 기준이고 입력한 값은 저장되나요?</summary>
+          <p>관세 계산에는 관세청이 매주 고시하는 과세환율(전주 평균 매매기준율)을 사용합니다. 팔아남의 통화별 환율과 품목별 관세율은 참고용 기본값이며 실제 고시환율·세관 품목분류에 따라 달라질 수 있으므로 화면에서 직접 수정해 계산하세요. 입력값은 서버로 전송되지 않고 이용자의 브라우저 localStorage에만 저장됩니다.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- 공식 쿠팡 다이나믹 배너(bottom 전용 슬롯): 쿠팡 파트너스 공식 엔진(ads-partners.coupang.com/g.js)
+         id=1074569 · template=carousel · trackingCode=AF1566073 · 680×140(반응형) — coupang-dynamic.js가 렌더링 -->
+    <section class="ad-dyn" data-coupang-dynamic data-coupang-dynamic-id="1074569" data-coupang-dynamic-slot="bottom" aria-label="광고" hidden>
+      <div class="ad-dyn-head">
+        <span class="ad-label">광고</span>
+        <p class="ad-dyn-title">쿠팡 추천 상품</p>
+      </div>
+      <div class="ad-dyn-slot" data-coupang-dynamic-container></div>
+      <p class="ad-banner-disclosure">이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    </section>
+
+    <div class="cross-grid">
+      <a class="card cross-link" href="../index.html">
+        <span class="cross-link-text">
+          <strong>중고거래 실마진도 함께 계산해 보세요</strong>
+          <span>수수료·택배비·포장비까지 넣은 실제 순이익과 손익분기 판매가를 팔아남 실마진 계산기에서 계산합니다.</span>
+        </span>
+        <span class="btn btn-primary">실마진 계산기 →</span>
+      </a>
+      <a class="card cross-link" href="../shipping/">
+        <span class="cross-link-text">
+          <strong>국내 택배비 최저가 비교</strong>
+          <span>무게와 박스 크기만 넣으면 GS25 반값택배·CU 알뜰택배·우체국·CJ 방문택배 요금을 한눈에 비교합니다.</span>
+        </span>
+        <span class="btn btn-primary">택배비 비교 →</span>
+      </a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>© 2026 팔아남 · 해외직구 관부가세·총액 계산기</p>
+      <p><a href="../index.html">실마진 계산기</a> · <a href="../privacy.html">개인정보처리방침</a> · <a href="#top">맨 위로</a></p>
+    </div>
+    <div class="wrap footer-channels" aria-label="운영 채널">
+      <p class="footer-channels-title">운영 채널</p>
+      <ul class="footer-channel-list">
+        <li><a class="footer-channel-link" href="https://blog.naver.com/kimjk0926" target="_blank" rel="noopener">네이버 블로그 · 채피의 일상</a></li>
+        <li><a class="footer-channel-link" href="https://kimjk0926.tistory.com/" target="_blank" rel="noopener">티스토리 · 채피의 스펙 노트</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="core.js"></script>
+  <script src="app.js"></script>
+  <script src="../ad-rotate.js"></script>
+  <script src="../coupang-dynamic.js"></script>
+</body>
+</html>

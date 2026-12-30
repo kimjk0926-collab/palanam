@@ -317,6 +317,55 @@
     return lines.join('\n');
   }
 
+  /* 비용 구성 비율(결과 패널의 경량 바 시각화용) */
+  function costSegments(res) {
+    if (!res || !res.ok) return [];
+    var inp = res.input;
+    var rows = [
+      { id: 'purchase', label: '매입가', value: inp.purchaseCost, cls: 'is-b1' },
+      { id: 'fee', label: '수수료', value: res.fee.total, cls: 'is-b2' },
+      { id: 'shipping', label: '택배비', value: inp.sellerShipping, cls: 'is-b3' },
+      { id: 'packaging', label: '포장비', value: inp.packagingCost, cls: 'is-b4' },
+      { id: 'other', label: '기타', value: inp.otherCost, cls: 'is-b5' }
+    ];
+    var base = res.totalRevenue > 0 ? res.totalRevenue : res.totalCost;
+    var out = [];
+    for (var i = 0; i < rows.length; i++) {
+      if (rows[i].value > 0) {
+        out.push({
+          id: rows[i].id,
+          label: rows[i].label,
+          value: rows[i].value,
+          cls: rows[i].cls,
+          pct: base > 0 ? clamp((rows[i].value / base) * 100, 0, 100) : 0
+        });
+      }
+    }
+    if (res.netProfit > 0 && base > 0) {
+      out.push({
+        id: 'profit',
+        label: '순이익',
+        value: res.netProfit,
+        cls: 'is-profit',
+        pct: clamp((res.netProfit / base) * 100, 0, 100)
+      });
+    }
+    return out;
+  }
+
+  /* 판매글·비교 메모에 붙여넣기 좋은 한 줄 요약 */
+  function oneLineSummary(res) {
+    if (!res || !res.ok) return '';
+    var inp = res.input;
+    var sign = res.netProfit > 0 ? '+' : '';
+    return '[팔아남] ' + inp.platformName + ' 판매 ' + formatWon(inp.salePrice) +
+      (inp.buyerShipping > 0 ? '(+배송 ' + formatWon(inp.buyerShipping) + ')' : '') +
+      ' · 매입 ' + formatWon(inp.purchaseCost) +
+      ' → 순이익 ' + sign + formatWon(res.netProfit) +
+      (res.marginRate !== null ? ' (' + formatPercent(res.marginRate) + ')' : '') +
+      (res.breakEvenPrice !== null ? ' · 손익분기 ' + formatWon(res.breakEvenPrice) : '');
+  }
+
   return {
     PLATFORMS: PLATFORMS,
     getPlatform: getPlatform,
@@ -328,6 +377,8 @@
     calcMargin: calcMargin,
     buildSearchLinks: buildSearchLinks,
     analyzePrices: analyzePrices,
-    summaryText: summaryText
+    summaryText: summaryText,
+    costSegments: costSegments,
+    oneLineSummary: oneLineSummary
   };
 });

@@ -116,6 +116,54 @@
     $('resultEmpty').textContent = text;
     $('resultEmpty').hidden = false;
     $('resultBody').hidden = true;
+    var bars = $('feeBars');
+    if (bars) bars.hidden = true;
+  }
+
+  function clearChildren(el) {
+    while (el.firstChild) el.removeChild(el.firstChild);
+  }
+
+  /* 택배사별 요금 비교 바 (순수 CSS, DOM API로만 생성) */
+  function renderFeeBars(res) {
+    var box = $('feeBars');
+    if (!box) return;
+    clearChildren(box);
+    var segs = C.feeSegments(res);
+    if (!segs.length) { box.hidden = true; return; }
+    box.hidden = false;
+
+    var title = document.createElement('p');
+    title.className = 'bars-title';
+    title.textContent = '요금 비교 (최고가 대비)';
+    box.appendChild(title);
+
+    for (var i = 0; i < segs.length; i++) {
+      var seg = segs[i];
+      var row = document.createElement('div');
+      row.className = 'bar-row';
+      row.setAttribute('data-seg', seg.id);
+
+      var label = document.createElement('span');
+      label.className = 'bar-label';
+      label.textContent = seg.label;
+
+      var track = document.createElement('span');
+      track.className = 'bar-track';
+      var fill = document.createElement('span');
+      fill.className = 'bar-fill ' + seg.cls;
+      fill.style.width = Math.max(0, Math.min(100, seg.pct)).toFixed(1) + '%';
+      track.appendChild(fill);
+
+      var val = document.createElement('span');
+      val.className = 'bar-value';
+      val.textContent = C.formatWon(seg.value);
+
+      row.appendChild(label);
+      row.appendChild(track);
+      row.appendChild(val);
+      box.appendChild(row);
+    }
   }
 
   function renderSummary(res) {
@@ -263,6 +311,7 @@
     renderSummary(res);
     renderRows(res);
     renderPacking(res.packing);
+    renderFeeBars(res);
   }
 
   function persistInputs() {
@@ -313,6 +362,15 @@
         showToast(ok ? '비교 결과를 복사했어요' : '복사가 되지 않았어요');
       });
     });
+
+    if ($('copyOneLine')) {
+      $('copyOneLine').addEventListener('click', function () {
+        if (!state.lastCalc || !state.lastCalc.ok) { showToast('복사할 결과가 없어요'); return; }
+        copyText(C.oneLineSummary(state.lastCalc)).then(function (ok) {
+          showToast(ok ? '한 줄 요약을 복사했어요' : '복사가 되지 않았어요');
+        });
+      });
+    }
   }
 
   function init() {

@@ -1,0 +1,43 @@
+/* 팔아남 — 해외직구 관부가세·총액 계산기 전용 스타일
+   기본 토큰·레이아웃·결과 바·배너 스타일은 ../styles.css 를 그대로 상속합니다. */
+
+.calc-form .field-group + .field-group { margin-top: 14px; }
+.calc-form .field-grid { margin-top: 14px; }
+
+.label-like { font-size: 0.84rem; font-weight: 800; color: var(--text-2); }
+.fixed-rate {
+  display: flex; align-items: baseline; gap: 6px;
+  padding: 12px 14px; border-radius: var(--radius-sm);
+  border: 1.5px dashed var(--border-strong); background: var(--surface-2);
+  font-weight: 800; font-variant-numeric: tabular-nums;
+}
+.fixed-rate small { font-weight: 600; font-size: 0.72rem; color: var(--muted); }
+
+/* 면세 한도 현황 박스 */
+.limit-box {
+  display: flex; flex-direction: column; gap: 3px; margin: 4px 0 10px;
+  padding: 11px 13px; border-radius: var(--radius-sm);
+  border: 1px solid var(--border); background: var(--surface);
+}
+.limit-text { font-size: 0.8rem; font-weight: 800; color: var(--text-2); font-variant-numeric: tabular-nums; }
+.limit-status { font-size: 0.82rem; font-weight: 800; color: var(--good); font-variant-numeric: tabular-nums; }
+.limit-status.is-over { color: var(--bad); }
+.method-note {
+  margin: 0 0 10px; padding: 9px 11px; border-radius: var(--radius-sm);
+  background: var(--warn-soft); color: var(--warn); font-size: 0.78rem; font-weight: 700; line-height: 1.5;
+}
+
+/* 기준 안내 표 */
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--border); border-radius: var(--radius-sm); }
+.rate-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; margin-top: 8px; }
+.rate-table th, .rate-table td { border: 1px solid var(--border); padding: 7px 9px; text-align: center; font-variant-numeric: tabular-nums; }
+.rate-table th { background: var(--surface-2); color: var(--muted); font-weight: 700; font-size: 0.78rem; }
+.rate-table td:first-child, .rate-table th:first-child { text-align: left; }
+.rate-block { margin-bottom: 18px; }
+.rate-block h3 { font-size: 0.98rem; margin-bottom: 4px; }
+.rate-block p { color: var(--muted); font-size: 0.8rem; }
+
+@media (max-width: 560px) {
+  .rate-table { font-size: 0.78rem; }
+  .rate-table th, .rate-table td { padding: 6px 7px; }
+}

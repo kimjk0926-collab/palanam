@@ -176,6 +176,61 @@
     $('resultEmpty').textContent = text;
     $('resultEmpty').hidden = false;
     $('resultBody').hidden = true;
+    var bars = $('costBars');
+    if (bars) bars.hidden = true;
+  }
+
+  function clearChildren(el) {
+    while (el.firstChild) el.removeChild(el.firstChild);
+  }
+
+  /* 비용·수익 구성 비율 바 (순수 CSS, DOM API로만 생성) */
+  function renderBars(res) {
+    var box = $('costBars');
+    if (!box) return;
+    clearChildren(box);
+    var segs = C.costSegments(res);
+    if (!segs.length) { box.hidden = true; return; }
+    box.hidden = false;
+
+    var title = document.createElement('p');
+    title.className = 'bars-title';
+    title.textContent = '구성 비율';
+    box.appendChild(title);
+
+    for (var i = 0; i < segs.length; i++) {
+      var seg = segs[i];
+      var row = document.createElement('div');
+      row.className = 'bar-row';
+      row.setAttribute('data-seg', seg.id);
+
+      var label = document.createElement('span');
+      label.className = 'bar-label';
+      label.textContent = seg.label;
+
+      var track = document.createElement('span');
+      track.className = 'bar-track';
+      var fill = document.createElement('span');
+      fill.className = 'bar-fill ' + seg.cls;
+      fill.style.width = Math.max(0, Math.min(100, seg.pct)).toFixed(1) + '%';
+      track.appendChild(fill);
+
+      var val = document.createElement('span');
+      val.className = 'bar-value';
+      val.textContent = C.formatWon(seg.value);
+
+      row.appendChild(label);
+      row.appendChild(track);
+      row.appendChild(val);
+      box.appendChild(row);
+    }
+  }
+
+  function popValue(el) {
+    if (!el || !el.classList) return;
+    el.classList.remove('is-pop');
+    el.classList.add('is-pop');
+    window.setTimeout(function () { el.classList.remove('is-pop'); }, 320);
   }
 
   function renderResult(res) {
@@ -187,9 +242,11 @@
     $('netProfit').textContent = (net > 0 ? '+' : '') + C.formatWon(net);
     var box = $('netBox');
     if (net < 0) box.classList.add('is-loss'); else box.classList.remove('is-loss');
+    popValue($('netProfit'));
 
     $('marginRate').textContent = res.marginRate === null ? '—' : C.formatPercent(res.marginRate);
     $('roi').textContent = res.roi === null ? '—' : C.formatPercent(res.roi);
+    if ($('netBadge')) $('netBadge').textContent = res.platformName + ' 수수료 ' + inp.feeRate + '%';
 
     $('bdRevenue').textContent = C.formatWon(res.totalRevenue);
     $('bdFee').textContent = C.formatWon(res.fee.total);
@@ -209,6 +266,8 @@
 
     $('breakEven').textContent = res.breakEvenPrice === null ? '—' : C.formatWon(res.breakEvenPrice);
     $('targetPrice').textContent = res.targetPrice === null ? '—' : C.formatWon(res.targetPrice);
+
+    renderBars(res);
   }
 
   function updateCalc() {
@@ -569,6 +628,15 @@
         showToast(ok ? '계산 결과를 복사했어요' : '복사가 되지 않았어요');
       });
     });
+
+    if ($('copyOneLine')) {
+      $('copyOneLine').addEventListener('click', function () {
+        if (!state.lastCalc || !state.lastCalc.ok) { showToast('복사할 결과가 없어요'); return; }
+        copyText(C.oneLineSummary(state.lastCalc)).then(function (ok) {
+          showToast(ok ? '한 줄 요약을 복사했어요' : '복사가 되지 않았어요');
+        });
+      });
+    }
 
     $('saveHistory').addEventListener('click', saveHistory);
 
