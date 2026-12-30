@@ -246,7 +246,7 @@
 
     $('marginRate').textContent = res.marginRate === null ? '—' : C.formatPercent(res.marginRate);
     $('roi').textContent = res.roi === null ? '—' : C.formatPercent(res.roi);
-    if ($('netBadge')) $('netBadge').textContent = res.platformName + ' 수수료 ' + inp.feeRate + '%';
+    if ($('netBadge')) $('netBadge').textContent = inp.platformName + ' 수수료 ' + inp.feeRate + '%';
 
     $('bdRevenue').textContent = C.formatWon(res.totalRevenue);
     $('bdFee').textContent = C.formatWon(res.fee.total);
