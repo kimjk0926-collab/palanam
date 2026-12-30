@@ -186,6 +186,26 @@ button, input { font: inherit; color: inherit; }
 .ad-banner-shuffle:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 .ad-banner-shuffle[hidden] { display: none; }
 
+/* 공식 쿠팡 다이나믹 배너(id=1074569 · trackingCode=AF1566073 · carousel 680×140)
+   coupang-dynamic.js가 슬롯을 보이게 하고, 광고가 없으면 hidden으로 되돌린다. */
+.ad-dyn {
+  width: 100%; max-width: 680px; margin: 0 auto 20px; padding: 0;
+  text-align: center; overflow: hidden;
+}
+.ad-dyn[hidden] { display: none; }
+.ad-dyn-head { display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 8px; }
+.ad-dyn .ad-label {
+  display: inline-block; font-weight: 800; font-size: 0.74rem; letter-spacing: 0.04em;
+  color: var(--muted); background: var(--surface-2); border: 1px solid var(--border-strong);
+  border-radius: 999px; padding: 1px 9px;
+}
+.ad-dyn-title { font-size: 0.88rem; font-weight: 800; letter-spacing: -0.01em; color: var(--text); }
+.ad-dyn-slot {
+  width: 100%; max-width: 100%; min-height: 0; overflow: hidden;
+  line-height: 0; border-radius: var(--radius-sm);
+}
+.ad-dyn .ad-banner-disclosure { margin-top: 8px; }
+
 @media (prefers-color-scheme: dark) {
   .ad-banner-copy { background: rgba(15, 23, 42, 0.82); box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35); }
   .ad-banner-name { color: #f1f5f9; }
