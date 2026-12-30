@@ -137,6 +137,37 @@ button, input { font: inherit; color: inherit; }
 .ad-top { min-height: 90px; }
 .ad-mid { min-height: 110px; }
 
+/* 광고 배너 (쿠팡파트너스): 다크·라이트 자동 대응, 640px 이하 1열 */
+.ad-slot.ad-banner {
+  display: block; text-align: left; min-height: 0;
+  padding: 16px 18px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--surface); box-shadow: var(--shadow);
+}
+.ad-banner-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.ad-slot.ad-banner .ad-label {
+  font-size: 0.68rem; font-weight: 800; letter-spacing: 0.06em; line-height: 1.5;
+  color: var(--muted); background: var(--surface-2); border: 1px solid var(--border-strong);
+  border-radius: 6px; padding: 1px 7px;
+}
+.ad-banner-title { font-size: 0.92rem; font-weight: 800; letter-spacing: -0.01em; color: var(--text); }
+.ad-banner-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.ad-banner-item {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  min-width: 0; padding: 11px 13px; border: 1px solid var(--border); border-radius: var(--radius-sm);
+  background: var(--surface-2); color: var(--text); text-decoration: none; font-weight: 700;
+  transition: border-color 0.12s, background 0.12s;
+}
+.ad-banner-item:hover { border-color: var(--primary); background: var(--primary-soft); }
+.ad-banner-item:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.ad-banner-name { font-size: 0.9rem; min-width: 0; overflow-wrap: anywhere; }
+.ad-banner-cta { font-size: 0.76rem; font-weight: 700; color: var(--primary); white-space: nowrap; flex: none; }
+.ad-banner-disclosure { margin-top: 10px; color: var(--muted); font-size: 0.74rem; line-height: 1.5; }
+
+@media (max-width: 640px) {
+  .ad-slot.ad-banner { padding: 14px; }
+  .ad-banner-grid { grid-template-columns: 1fr; }
+}
+
 /* ───── 계산기 ───── */
 .calc-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 26px; align-items: start; }
 
