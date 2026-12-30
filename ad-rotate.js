@@ -142,8 +142,9 @@
       var order = rotateSlot(slot, { excludeIds: taken });
       if (!order) continue;
       results.push(order);
+      // '다른 추천 보기'는 이 슬롯 이전 슬롯이 쓴 id만 피한다(자기 슬롯 id는 제외 대상 아님).
+      bindShuffle(slot, taken.slice());
       for (var k = 0; k < order.length; k++) taken.push(order[k]);
-      bindShuffle(slot, taken);
     }
     return results;
   }
