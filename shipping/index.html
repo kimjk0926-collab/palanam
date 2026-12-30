@@ -137,27 +137,50 @@
       </ul>
     </section>
 
-    <!-- 광고: 쿠팡파트너스 택배 포장용품 3종 (AF1566073) -->
-    <aside class="ad-slot ad-banner ad-top" aria-label="광고">
+    <!-- 광고 슬롯 top: 쿠팡파트너스 택배 포장용품 3종 (AF1566073) · 이미지 배너 3종 랜덤 로테이션
+         - ad-rotate.js: 접속·새로고침마다 [data-ad-slot="top"] 안 .ad-banner-card 순서를 섞고 첫 배너를 is-featured로 강조
+         - 공식 쿠팡 다이나믹 배너(partners.coupang.com) 교체 지점: 위젯 코드를 받으면 이 <aside data-ad-slot="top"> 내부를 통째로 교체 -->
+    <aside class="ad-slot ad-banner ad-top" data-ad-slot="top" aria-label="광고">
       <div class="ad-banner-head">
         <span class="ad-label">광고</span>
         <p class="ad-banner-title">택배 보낼 때 챙기는 포장용품</p>
       </div>
-      <div class="ad-banner-grid">
-        <a class="ad-banner-item" href="https://link.coupang.com/a/jQ4DikKAW4" target="_blank" rel="sponsored noopener noreferrer">
-          <span class="ad-banner-name">택배 에어캡 뽁뽁이 롤</span>
-          <span class="ad-banner-cta">쿠팡에서 보기 →</span>
+      <div class="ad-banner-stage" data-ad-pool="packing">
+        <a class="ad-banner-card" data-ad-id="aircap" href="https://link.coupang.com/a/jQ4DikKAW4" target="_blank" rel="sponsored noopener noreferrer">
+          <picture>
+            <source type="image/webp" srcset="../assets/banners/aircap.webp">
+            <img src="../assets/banners/aircap.png" alt="택배 에어캡 뽁뽁이 롤 — 쿠팡에서 보기" width="800" height="400" loading="eager" decoding="async">
+          </picture>
+          <span class="ad-banner-copy">
+            <span class="ad-banner-name">택배 에어캡 뽁뽁이 롤</span>
+            <span class="ad-banner-cta">쿠팡에서 보기 →</span>
+          </span>
         </a>
-        <a class="ad-banner-item" href="https://link.coupang.com/a/jQ4DVSXfEq" target="_blank" rel="sponsored noopener noreferrer">
-          <span class="ad-banner-name">소형 택배 포장박스</span>
-          <span class="ad-banner-cta">쿠팡에서 보기 →</span>
+        <a class="ad-banner-card" data-ad-id="box" href="https://link.coupang.com/a/jQ4DVSXfEq" target="_blank" rel="sponsored noopener noreferrer">
+          <picture>
+            <source type="image/webp" srcset="../assets/banners/box.webp">
+            <img src="../assets/banners/box.png" alt="소형 택배 포장박스 — 쿠팡에서 보기" width="800" height="400" loading="eager" decoding="async">
+          </picture>
+          <span class="ad-banner-copy">
+            <span class="ad-banner-name">소형 택배 포장박스</span>
+            <span class="ad-banner-cta">쿠팡에서 보기 →</span>
+          </span>
         </a>
-        <a class="ad-banner-item" href="https://link.coupang.com/a/jQ4EzSNA8O" target="_blank" rel="sponsored noopener noreferrer">
-          <span class="ad-banner-name">투명 박스테이프·커터기</span>
-          <span class="ad-banner-cta">쿠팡에서 보기 →</span>
+        <a class="ad-banner-card" data-ad-id="tape" href="https://link.coupang.com/a/jQ4EzSNA8O" target="_blank" rel="sponsored noopener noreferrer">
+          <picture>
+            <source type="image/webp" srcset="../assets/banners/tape.webp">
+            <img src="../assets/banners/tape.png" alt="투명 박스테이프·커터기 — 쿠팡에서 보기" width="800" height="400" loading="eager" decoding="async">
+          </picture>
+          <span class="ad-banner-copy">
+            <span class="ad-banner-name">투명 박스테이프·커터기</span>
+            <span class="ad-banner-cta">쿠팡에서 보기 →</span>
+          </span>
         </a>
       </div>
-      <p class="ad-banner-disclosure">이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+      <div class="ad-banner-foot">
+        <p class="ad-banner-disclosure">이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+        <button type="button" class="ad-banner-shuffle" data-ad-shuffle hidden>다른 추천 보기 ↻</button>
+      </div>
     </aside>
 
     <section id="calc" class="card calc-card" aria-labelledby="calc-title">
@@ -474,5 +497,6 @@
 
   <script src="core.js"></script>
   <script src="app.js"></script>
+  <script src="../ad-rotate.js"></script>
 </body>
 </html>
