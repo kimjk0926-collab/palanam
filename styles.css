@@ -302,7 +302,6 @@ svg { flex: none; }
 .ad-slot .ad-label { font-weight: 800; font-size: 0.85rem; letter-spacing: 0.04em; }
 .ad-slot .ad-note { font-size: 0.78rem; }
 .ad-top { min-height: 90px; }
-.ad-mid { min-height: 110px; }
 
 /* 광고 배너 (쿠팡파트너스): 실제 이미지 배너 + 접속마다 랜덤 로테이션(ad-rotate.js)
    다크·라이트 자동 대응, 640px 이하 1열 */
